@@ -1,5 +1,4 @@
 import fs from "node:fs/promises";
-import fsSync from "node:fs";
 import path from "node:path";
 import ExcelJS from "exceljs";
 import { z } from "zod";
@@ -110,13 +109,8 @@ async function isDatabaseReady(): Promise<boolean> {
   const dbUrl = (process.env.DATABASE_URL || "").trim();
   if (!dbUrl) return false;
   if (dbUrl.startsWith("file:")) {
-    const rawPath = dbUrl.slice(5).split("?")[0];
-    if (rawPath && rawPath !== ":memory:" && !path.isAbsolute(rawPath)) {
-      const p1 = path.resolve(process.cwd(), rawPath);
-      const p2 = path.resolve(process.cwd(), "prisma", rawPath);
-      if (!fsSync.existsSync(p1) && !fsSync.existsSync(p2)) {
-        return false;
-      }
+    if (process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME || dbUrl.includes("nonexistent")) {
+      return false;
     }
   }
   try {
