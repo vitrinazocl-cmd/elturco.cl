@@ -1,0 +1,357 @@
+{
+  "timestamp": "2026-12-28T21:01:21.266Z",
+  "sourceType": "WOOCOMMERCE_API",
+  "totalSourceProducts": 730,
+  "importedTotalProducts": 730,
+  "createdCount": 0,
+  "updatedCount": 730,
+  "unchangedCount": 0,
+  "activeCount": 727,
+  "quarantinedReviewCount": 3,
+  "inStockCount": 524,
+  "outOfStockCount": 206,
+  "flaggedNeedsReviewCount": 729,
+  "uncategorizedCount": 330,
+  "missingImageCount": 61,
+  "sanitizedDescriptionCount": 201,
+  "encodingGlitchCount": 7,
+  "anomalousPriceCount": 2,
+  "testProductCount": 1,
+  "brandsConfirmedCount": 11,
+  "brandsTitleMatchCount": 346,
+  "brandsPendingCount": 373,
+  "missingSkus": [],
+  "duplicateSkus": [],
+  "categoryComparison": [
+    {
+      "slug": "limpieza",
+      "name": "Limpieza",
+      "sourceCount": 118,
+      "importedCount": 118
+    },
+    {
+      "slug": "detergente",
+      "name": "Detergentes",
+      "sourceCount": 58,
+      "importedCount": 58
+    },
+    {
+      "slug": "papeleria",
+      "name": "Papelería",
+      "sourceCount": 69,
+      "importedCount": 69
+    },
+    {
+      "slug": "perfumeria",
+      "name": "Perfumería",
+      "sourceCount": 81,
+      "importedCount": 81
+    },
+    {
+      "slug": "toallas-higienicas",
+      "name": "Higiene Femenina",
+      "sourceCount": 12,
+      "importedCount": 12
+    },
+    {
+      "slug": "bebe",
+      "name": "Bebé",
+      "sourceCount": 13,
+      "importedCount": 13
+    },
+    {
+      "slug": "dientes",
+      "name": "Cuidado Dental",
+      "sourceCount": 15,
+      "importedCount": 15
+    },
+    {
+      "slug": "bolsas",
+      "name": "Bolsas",
+      "sourceCount": 22,
+      "importedCount": 22
+    },
+    {
+      "slug": "prestobarba",
+      "name": "Afeitado",
+      "sourceCount": 6,
+      "importedCount": 6
+    },
+    {
+      "slug": "pilas",
+      "name": "Pilas y Energía",
+      "sourceCount": 3,
+      "importedCount": 3
+    },
+    {
+      "slug": "otros",
+      "name": "Otros",
+      "sourceCount": 3,
+      "importedCount": 3
+    },
+    {
+      "slug": "confort",
+      "name": "Confort",
+      "sourceCount": 5,
+      "importedCount": 5
+    },
+    {
+      "slug": "uncategorized",
+      "name": "Sin Categorizar (Origen)",
+      "sourceCount": 357,
+      "importedCount": 357
+    }
+  ],
+  "anomaliesSample": [
+    {
+      "sku": "32",
+      "name": "PANAL MEGA 50MT",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)",
+        "Marca pendiente de confirmación"
+      ]
+    },
+    {
+      "sku": "252715",
+      "name": "TOALLA LIKE 70X6 – NAVIDEÑA",
+      "reasons": [
+        "Sin descripción en origen"
+      ]
+    },
+    {
+      "sku": "252616",
+      "name": "CERA MILLON 5LT",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252701",
+      "name": "NOBLE 20 X 6",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252698",
+      "name": "CEPILLO PEPSODENT SOFT",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252703",
+      "name": "OMO ULTRA RAPIDO 1.8L – VERDE",
+      "reasons": [
+        "Sin fotografía en origen",
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252702",
+      "name": "OMO ULTRA RAPIDO 1.8L – AZUL",
+      "reasons": [
+        "Sin fotografía en origen",
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252699",
+      "name": "ESPUMA DE AFEITAR GILLETTE 175GR – MENTOL",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252716",
+      "name": "TOALLA TERSUS 4 ROLLOS – DISE?O NAVIDE?O",
+      "reasons": [
+        "Posible caracter corrupto (?) en título original",
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252643",
+      "name": "VIRUTILLA FINA BRILLASOL PACK X25",
+      "reasons": [
+        "Sin fotografía en origen",
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252700",
+      "name": "DOVE ACONDICIONADOR 250ML – BOND+PEPTIDEOS",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252635",
+      "name": "DOVE SHAMPOO 400ML – MEN ANTICASPA",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252692",
+      "name": "INSECT. KILLER 560 ML SIN OLOR – ARA?A Y CUCARACHA",
+      "reasons": [
+        "Posible caracter corrupto (?) en título original",
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252691",
+      "name": "INSECT. KILLER 560 ML SIN OLOR – TODO INSECTO",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252690",
+      "name": "INSECT. KILLER 560 ML SIN OLOR – MOSCA Y ZANCUDOS",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252689",
+      "name": "INSECT. KILLER 560 ML – MOSCA Y ZANCUDO",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252683",
+      "name": "INSECT. KILLER 560 ML – TODO INSECTO",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252682",
+      "name": "INSECT. KILLER 560 ML – ARA?A Y CUCARACHA",
+      "reasons": [
+        "Posible caracter corrupto (?) en título original",
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252659",
+      "name": "DESODORANTE SECRET GEL",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "2",
+      "name": "Deterg. RO 5L",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)",
+        "Marca pendiente de confirmación"
+      ]
+    },
+    {
+      "sku": "252649",
+      "name": "PATO PURIFIC PASTILLA ESTANQUE 2UN",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252650",
+      "name": "LUSTRAMUEBLES BLEM AEROSOL 360ML",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252695",
+      "name": "INSECT. KILLER 390 ML – ARA?A Y CUCARACHA",
+      "reasons": [
+        "Posible caracter corrupto (?) en título original",
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252694",
+      "name": "INSECT. KILLER 390 ML – CASA JARDIN",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252693",
+      "name": "INSECT. KILLER 390 ML – MOSCA Y ZANCUDOS",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "27",
+      "name": "FAMILAND SHAMPOO BOTELLA 750ML – HIALURONICO",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252680",
+      "name": "FAMILAND SHAMPOO BOTELLA 750ML – MANZANILLA",
+      "reasons": [
+        "Sin fotografía en origen",
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252679",
+      "name": "FAMILAND SHAMPOO BOTELLA 750ML – CHERRY",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252678",
+      "name": "FAMILAND SHAMPOO BOTELLA 750ML – CENTAUREA",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    },
+    {
+      "sku": "252677",
+      "name": "FAMILAND SHAMPOO BOTELLA 750ML – MORINGA",
+      "reasons": [
+        "Sin descripción en origen",
+        "Sin categoría comercial asignada (Uncategorized en origen)"
+      ]
+    }
+  ],
+  "errors": []
+}
