@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <title>Distribuidora El Turco | Venta Mayorista y Detalle de Aseo y Perfumería en Chile</title>
+  <meta name="description" content="Todo lo que necesitas para tu negocio, en un solo lugar. Distribuidora mayorista de aseo, detergentes, limpieza, papelería y perfumería en Conchalí, Santiago, con despachos a todo Chile." />
+  <link rel="canonical" href="https://elturco.cl/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WholesaleStore",
+    "name": "Distribuidora El Turco",
+    "url": "https://elturco.cl/",
+    "telephone": "+56 9 4857 7913",
+    "email": "ventas@elturco.cl",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Nueva Central 4431",
+      "addressLocality": "Conchalí",
+      "addressRegion": "Región Metropolitana",
+      "addressCountry": "CL"
+    }
+  }
+  </script>
+</head>
+<body data-page="home" class="min-h-screen flex flex-col">
+  <div id="siteHeader"></div>
+  <div id="cartDrawerRoot"></div>
+
+  <main class="flex-1 max-w-[1400px] w-full mx-auto px-3 sm:px-4 py-5 sm:py-7 space-y-10">
+    <!-- Hero 3 Columnas estilo Eleodoro El Grande (Panel El Turco | Slide Principal | Producto Estrella B2B) -->
+    <section aria-label="Slide principal y resumen mayorista" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+      <!-- Lateral Izquierdo: Identidad y Propuesta Mayorista El Turco -->
+      <aside class="hidden lg:flex lg:col-span-3 turco-hero p-5 shadow-xl flex-col justify-between gap-4 self-stretch">
+        <div class="space-y-3">
+          <span id="heroBadge" class="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold tracking-widest uppercase px-3 py-1 rounded-full">
+            DISTRIBUIDORA MAYORISTA · CONCHALÍ
+          </span>
+          <div class="space-y-1">
+            <p class="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-sky-400">EL TURCO</p>
+            <h2 id="heroTitle" class="font-display text-xl xl:text-2xl font-extrabold tracking-tight leading-tight">
+              TODO LO QUE NECESITAS PARA TU NEGOCIO, EN UN SOLO LUGAR.
+            </h2>
+          </div>
+          <p id="heroSubtitle" class="text-slate-200 text-xs leading-relaxed">
+            Abastece tu hogar, almacén o minimarket desde nuestra Mega Bodega en Conchalí. Precio mayorista automático desde 6 unidades o pedidos desde $60.000.
+          </p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="rounded-xl bg-slate-950/60 border border-white/10 p-3 space-y-1">
+            <p class="text-[10px] font-extrabold uppercase text-emerald-300">Retiro Gratis &amp; Despachos Chile</p>
+            <p class="text-xs text-slate-200 font-semibold">Nueva Central 4431, Conchalí</p>
+            <a href="https://wa.me/56948577913" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-amber-300 hover:underline block">WhatsApp Ventas: +56 9 4857 7913 &rarr;</a>
+          </div>
+          <a href="/para-tu-negocio.html" class="block text-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs shadow-lg transition-all">
+            Comprar al por mayor
+          </a>
+        </div>
+      </aside>
+
+      <!-- Centro: SLIDE PRINCIPAL con Banners Oficiales de Marca + CTA Catálogo -->
+      <div id="heroMainSlider" role="region" aria-roledescription="carousel" aria-label="Slide principal El Turco" class="lg:col-span-6 relative rounded-3xl overflow-hidden bg-slate-950 border border-slate-200 shadow-xl group select-none">
+        <div id="heroSliderTrack" class="flex transition-transform duration-500 ease-out">
+          <a href="/index.html?q=omo+diluir#productos" data-slide-filter="omo diluir" class="w-full min-w-full shrink-0 block focus:outline-none" aria-label="Turco Oferta OMO para diluir $3.390 — Llévatelo ahora">
+            <img src="/assets/banners/turco-omo-diluir.jpeg" alt="Turco Oferta OMO para Diluir $3.390 — Llévatelo ahora" width="891" height="618" fetchpriority="high" decoding="async" class="w-full aspect-[3/2] object-cover object-center block" />
+          </a>
+          <a href="/index.html?q=confort#productos" data-slide-filter="confort" class="w-full min-w-full shrink-0 block focus:outline-none" aria-label="Encuentra toda la variedad de la marca Confort al mejor precio — Llévatelo ahora">
+            <img src="/assets/banners/turco-confort.jpeg" alt="Encuentra toda la variedad de la marca Confort al mejor precio en El Turco — Llévatelo ahora" width="908" height="623" loading="eager" decoding="async" class="w-full aspect-[3/2] object-cover object-center block" />
+          </a>
+        </div>
+
+        <div id="heroSliderControls" class="absolute bottom-3 left-3 sm:left-4 z-10 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 rounded-full bg-slate-950/70 border border-white/20 backdrop-blur-xs shadow-lg">
+          <button type="button" id="heroSlidePrev" aria-label="Banner anterior" class="w-7 h-7 rounded-full hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <div id="heroSliderDots" class="inline-flex items-center gap-1.5 px-1">
+            <button type="button" data-slide-to="0" aria-label="Ver oferta OMO para Diluir" aria-pressed="true" class="hero-slider-dot is-active"></button>
+            <button type="button" data-slide-to="1" aria-label="Ver oferta marca Confort" aria-pressed="false" class="hero-slider-dot"></button>
+          </div>
+          <button type="button" id="heroSlideNext" aria-label="Siguiente banner" class="w-7 h-7 rounded-full hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <a href="#productos" id="sliderCatalogBtn" class="hidden sm:inline-flex items-center gap-1.5 absolute bottom-3 right-3 sm:right-4 z-10 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] uppercase tracking-wider px-4 py-2 rounded-full shadow-lg transition-all">
+          <i data-lucide="store" class="w-3.5 h-3.5"></i> CATÁLOGO
+        </a>
+      </div>
+
+      <!-- Lateral Derecho: Producto Destacado en Vivo + Reglas Mayoristas -->
+      <aside class="hidden lg:flex lg:col-span-3 turco-hero p-5 shadow-xl flex-col justify-between gap-4 self-stretch">
+        <div class="space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-slate-950/60 rounded-xl p-2.5 border border-white/10">
+              <p class="text-[10px] text-sky-300 font-bold uppercase">Mayorista</p>
+              <p class="font-display font-extrabold text-sm mt-0.5">6+ un. · $60k</p>
+            </div>
+            <div class="bg-slate-950/60 rounded-xl p-2.5 border border-white/10">
+              <p class="text-[10px] text-amber-300 font-bold uppercase">Catálogo</p>
+              <p class="font-display font-extrabold text-sm mt-0.5">727+ Activos</p>
+            </div>
+          </div>
+          <div id="heroStarProduct" class="rounded-2xl bg-white text-slate-900 p-3 flex items-center gap-3 shadow-md">
+            <p class="text-xs text-slate-500">Cargando producto destacado...</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <a href="/checkout.html" class="flex items-center justify-between rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3.5 py-2.5 text-xs font-bold text-white transition-colors">
+            <span>Webpay, Getnet y Factura SII</span>
+            <span>&rarr;</span>
+          </a>
+          <a href="/cotizacion.html" class="flex items-center justify-between rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3.5 py-2.5 text-xs font-bold text-amber-300 transition-colors">
+            <span>Cotizador B2B Formal</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Sección Marquee Marcas estilo Eleodoro: TODAS LAS MARCAS -->
+    <section id="marcas" class="rounded-2xl bg-[#0B1220] text-white py-5 px-4 border border-slate-800 shadow-sm space-y-3 overflow-hidden">
+      <div class="text-center">
+        <p class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-amber-400">Marcas Reales del Catálogo</p>
+        <h2 class="font-display text-lg sm:text-xl font-extrabold uppercase tracking-wider text-amber-300">TODAS LAS MARCAS</h2>
+      </div>
+      <div class="turco-marquee-viewport py-1">
+        <div id="homeBrandsMarquee" class="turco-marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- Sección Principal de Productos en Vivo (estilo Eleodoro #productos directamente en portada) -->
+    <section id="productos" class="space-y-5 scroll-mt-44">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-widest text-sky-700">Catálogo Oficial Distribuidora El Turco</p>
+          <h1 id="productosTitle" class="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-slate-900 inline-block border-b-4 border-amber-400 pb-1">
+            TODOS LOS PRODUCTOS
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span id="homeCatalogCount" class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full tabular-nums">Cargando catálogo...</span>
+          <a href="/catalogo.html" class="text-sky-700 font-bold hover:underline px-2">Vista con filtros avanzados &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Barra de controles rápidos estilo supermercado/mayorista -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+          <input id="homeFilterSearch" type="search" placeholder="Filtrar rápido por nombre, marca o SKU..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-sky-500" />
+          <select id="homeFilterCategory" aria-label="Filtrar por categoría" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none max-w-full">
+            <option value="all">Todas las categorías</option>
+          </select>
+          <select id="homeFilterBrand" aria-label="Filtrar por marca" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none max-w-full">
+            <option value="all">Todas las marcas</option>
+          </select>
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 px-2 cursor-pointer">
+            <input id="homeFilterInStock" type="checkbox" /> Con stock
+          </label>
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 px-2 cursor-pointer">
+            <input id="homeFilterPromos" type="checkbox" /> Solo ofertas
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <select id="homeFilterSort" aria-label="Ordenar productos" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none">
+            <option value="featured">Orden: Destacados</option>
+            <option value="price_asc">Precio: Menor a Mayor</option>
+            <option value="price_desc">Precio: Mayor a Menor</option>
+            <option value="name_asc">Nombre: A - Z</option>
+            <option value="newest">Recién llegados</option>
+            <option value="bestseller">Más vendidos</option>
+          </select>
+          <div class="flex items-center border border-slate-200 rounded-xl overflow-hidden">
+            <button id="homeViewGrid" type="button" class="px-3 py-2 text-xs font-bold bg-[#0B1220] text-white cursor-pointer">Cuadrícula</button>
+            <button id="homeViewList" type="button" class="px-3 py-2 text-xs font-bold bg-white text-slate-600 cursor-pointer">Lista</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="homeFuzzyNotice" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs font-semibold text-amber-900"></div>
+      <div id="homeCatalogGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"></div>
+
+      <div id="homeCatalogPagination" class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex items-center justify-center gap-4">
+        <button id="homeBtnPrevPage" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer">&larr; Anterior</button>
+        <span id="homePageIndicator" class="text-xs font-bold text-slate-700 tabular-nums">Página 1</span>
+        <button id="homeBtnNextPage" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer">Siguiente &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Sección Descargables & Listado Oficial estilo Eleodoro: CATÁLOGOS E INVENTARIO OFICIAL -->
+    <section id="catalogo-oficial" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-xs">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-sky-700">Para Almacenes y Minimarkets</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-slate-900">CATÁLOGOS E INVENTARIO OFICIAL</h2>
+        <p class="text-sm text-slate-600">Descarga la lista completa de Distribuidora El Turco en Excel o CSV con SKU, precios Detalle y Mayorista (6+), o prepara tu cotización formal con IVA desglosado.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="/api/catalog/export?format=xlsx" class="inline-flex items-center gap-2 bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-6 py-3.5 rounded-full text-xs sm:text-sm shadow-md transition-all">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Descargar Catálogo Oficial Excel (.xlsx)
+        </a>
+        <a href="/api/catalog/export?format=csv" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3.5 rounded-full text-xs sm:text-sm shadow-md transition-all">
+          <i data-lucide="download" class="w-4 h-4"></i> Descargar Lista CSV
+        </a>
+        <a href="/cotizacion.html" class="inline-flex items-center gap-2 bg-[#0B1220] hover:bg-slate-800 text-amber-300 font-extrabold px-6 py-3.5 rounded-full text-xs sm:text-sm shadow-md transition-all">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Cotizador B2B Formal (IVA)
+        </a>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between text-xs font-bold text-slate-700">
+          <span>Vista Previa Rápida del Listado Mayorista</span>
+          <a href="/para-tu-negocio.html" class="text-sky-700 hover:underline">Abrir Compra Rápida por Lote &rarr;</a>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] font-bold">
+              <tr>
+                <th class="px-4 py-2.5">SKU</th>
+                <th class="px-4 py-2.5">Producto</th>
+                <th class="px-4 py-2.5">Categoría</th>
+                <th class="px-4 py-2.5 text-right">Detalle</th>
+                <th class="px-4 py-2.5 text-right">Mayorista (6+)</th>
+              </tr>
+            </thead>
+            <tbody id="homeCatalogPreviewBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorías Destacadas (13 categorías reales de El Turco) -->
+    <section id="categorias" class="space-y-5">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-widest text-sky-700">Catálogo Real Verificado</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Explora Todas las Categorías</h2>
+        </div>
+        <a href="#productos" class="text-sm font-bold text-sky-700 hover:underline">Subir al catálogo &uarr;</a>
+      </div>
+      <div id="homeCategoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5"></div>
+    </section>
+
+    <!-- Más Sobre Nosotros (estilo Eleodoro Media Section) -->
+    <section id="nosotros-home" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div class="space-y-4">
+        <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-full">Más Sobre Nosotros · Desde 2022</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-slate-900">Distribuidora El Turco: Tu Socio Estratégico al Por Mayor</h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Nacimos en <strong>2022 en Recoleta</strong> y hoy operamos desde nuestra Mega Bodega Central en <strong>Nueva Central 4431, Conchalí</strong>, abasteciendo hogares, almacenes, minimarkets y empresas en todo Chile.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="/para-tu-negocio.html" class="bg-[#0B1220] hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-xl text-sm">Portal Para tu Negocio</a>
+          <a href="/nosotros.html" class="border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold px-5 py-3 rounded-xl text-sm">Nuestra historia</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
+          <p class="font-display font-extrabold text-3xl text-sky-700">2022</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Inicio en Recoleta</p>
+          <p class="text-xs text-slate-500 mt-1">Abastecimiento directo sin intermediarios.</p>
+        </div>
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
+          <p class="font-display font-extrabold text-3xl text-amber-600">727+</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">SKUs Activos</p>
+          <p class="text-xs text-slate-500 mt-1">Precios Detalle y Mayorista verificados.</p>
+        </div>
+        <div class="col-span-2 rounded-2xl bg-[#0B1220] text-white p-5 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-xs text-sky-300 font-bold uppercase">Mega Bodega Central</p>
+            <p class="font-display font-bold text-base mt-0.5">Nueva Central 4431, Conchalí</p>
+          </div>
+          <a href="/contacto.html" class="shrink-0 bg-amber-400 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl">Ver ubicación</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Novedades y Servicios Mayoristas (estilo Eleodoro 3 Cards Row) -->
+    <section id="novedades" class="space-y-5">
+      <div class="text-center space-y-1">
+        <p class="text-xs font-extrabold uppercase tracking-widest text-amber-700">Ventajas para Comerciantes y Hogares</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-slate-900">NOVEDADES Y SERVICIOS EL TURCO</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 shadow-xs hover:border-sky-400 transition-all">
+          <span class="inline-block text-[11px] font-extrabold uppercase bg-amber-100 text-amber-900 px-3 py-1 rounded-full">Beneficio Mayorista</span>
+          <h3 class="font-display font-extrabold text-lg text-slate-900">Escala Automática desde 6 Unidades</h3>
+          <p class="text-sm text-slate-600">Lleva 6+ del mismo producto o supera $60.000 para activar automáticamente los precios mayoristas verificados en tu carrito.</p>
+          <a href="/para-tu-negocio.html" class="inline-block text-xs font-bold text-sky-700 hover:underline">Armar pedido por presupuesto &rarr;</a>
+        </article>
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 shadow-xs hover:border-sky-400 transition-all">
+          <span class="inline-block text-[11px] font-extrabold uppercase bg-emerald-100 text-emerald-900 px-3 py-1 rounded-full">Logística Chile</span>
+          <h3 class="font-display font-extrabold text-lg text-slate-900">Retiro en Conchalí y Envíos RM / Regiones</h3>
+          <p class="text-sm text-slate-600">Calcula el costo real según tu comuna, retira gratis en Mega Bodega Central o sigue el estado de tu despacho en tiempo real.</p>
+          <a href="/seguimiento.html" class="inline-block text-xs font-bold text-sky-700 hover:underline">Consultar seguimiento &rarr;</a>
+        </article>
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 shadow-xs hover:border-sky-400 transition-all">
+          <span class="inline-block text-[11px] font-extrabold uppercase bg-sky-100 text-sky-900 px-3 py-1 rounded-full">Checkout &amp; SII</span>
+          <h3 class="font-display font-extrabold text-lg text-slate-900">Boleta, Factura, Webpay Plus y Getnet</h3>
+          <p class="text-sm text-slate-600">Compra con Boleta o Factura electrónica (RUT + Razón Social + Giro) y arquitectura lista para pagos en línea oficiales.</p>
+          <a href="/checkout.html" class="inline-block text-xs font-bold text-sky-700 hover:underline">Ir al checkout &rarr;</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <div id="mobileBottomNav"></div>
+
+  <script src="/js/store-core.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <title>Contacto y Ubicación | Distribuidora El Turco</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="contacto" class="min-h-screen flex flex-col">
+  <div id="siteHeader"></div>
+  <div id="cartDrawerRoot"></div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5 space-y-4">
+        <h1 class="font-display text-3xl font-extrabold text-slate-900">Contacto y Ubicación</h1>
+        <p class="text-sm text-slate-600">Visítanos en nuestra Mega Bodega Central o escríbenos para cotizaciones mayoristas.</p>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-1">
+          <p class="font-bold text-sm text-slate-900">Dirección</p>
+          <p class="text-xs text-slate-600">Nueva Central 4431, Conchalí, Región Metropolitana, Chile.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-1">
+          <p class="font-bold text-sm text-slate-900">WhatsApp Ventas</p>
+          <a href="https://wa.me/56948577913" target="_blank" rel="noopener noreferrer" class="text-xs text-emerald-700 font-bold hover:underline">+56 9 4857 7913</a>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-1">
+          <p class="font-bold text-sm text-slate-900">Correo Oficial</p>
+          <a href="mailto:ventas@elturco.cl" class="text-xs text-sky-700 font-bold hover:underline">ventas@elturco.cl</a>
+        </div>
+      </div>
+
+      <form id="contactForm" class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-4">
+        <h2 class="font-display font-bold text-xl text-slate-900">Solicitar Asistencia o Cotización</h2>
+        <div id="contactSuccessBox" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-bold text-emerald-900"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input id="cntName" required placeholder="Nombre o Razón Social *" class="px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none" />
+          <input id="cntBusiness" placeholder="Almacén / Empresa" class="px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none" />
+          <input id="cntEmail" type="email" required placeholder="Correo electrónico *" class="px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none" />
+          <input id="cntPhone" required placeholder="Teléfono / WhatsApp *" class="px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none" />
+        </div>
+        <textarea id="cntMessage" required rows="4" placeholder="¿Qué productos o marcas estás buscando?" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none"></textarea>
+        <button type="submit" class="bg-[#0B1220] hover:bg-sky-700 text-white font-bold px-6 py-3 rounded-xl text-sm cursor-pointer">Enviar Solicitud</button>
+      </form>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+  <div id="mobileBottomNav"></div>
+
+  <script src="/js/store-core.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "."
+  command = "npm run catalog:build"
+  environment = { NODE_VERSION = "22" }
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  included_files = ["data/**", "prisma/schema.prisma"]
+
+# API proxy hacia Netlify Functions
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+# Redirecciones permanentes 301 desde URLs heredadas de WooCommerce
+[[redirects]]
+  from = "/shop"
+  to = "/catalogo.html"
+  status = 301
+
+[[redirects]]
+  from = "/about-us"
+  to = "/nosotros.html"
+  status = 301
+
+[[redirects]]
+  from = "/cart"
+  to = "/checkout.html"
+  status = 301
+
+[[redirects]]
+  from = "/product/:slug"
+  to = "/producto.html?slug=:slug"
+  status = 301
+
+[[redirects]]
+  from = "/product-category/:slug"
+  to = "/catalogo.html?category=:slug"
+  status = 301
+
+# URLs limpias (sin extension .html)
+[[redirects]]
+  from = "/catalogo"
+  to = "/catalogo.html"
+  status = 200
+
+[[redirects]]
+  from = "/producto"
+  to = "/producto.html"
+  status = 200
+
+[[redirects]]
+  from = "/checkout"
+  to = "/checkout.html"
+  status = 200
+
+[[redirects]]
+  from = "/para-tu-negocio"
+  to = "/para-tu-negocio.html"
+  status = 200
+
+[[redirects]]
+  from = "/cotizacion"
+  to = "/cotizacion.html"
+  status = 200
+
+[[redirects]]
+  from = "/cliente"
+  to = "/cliente.html"
+  status = 200
+
+[[redirects]]
+  from = "/cuenta"
+  to = "/cliente.html"
+  status = 200
+
+[[redirects]]
+  from = "/seguimiento"
+  to = "/seguimiento.html"
+  status = 200
+
+[[redirects]]
+  from = "/comparar"
+  to = "/comparar.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/nosotros"
+  to = "/nosotros.html"
+  status = 200
+
+[[redirects]]
+  from = "/contacto"
+  to = "/contacto.html"
+  status = 200
+
+[[redirects]]
+  from = "/terminos"
+  to = "/terminos.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacidad"
+  to = "/privacidad.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=*"
+    Content-Security-Policy = "default-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; img-src 'self' https: data: blob:; connect-src 'self' https:; form-action 'self' https://webpay3gint.transbank.cl https://webpay3g.transbank.cl https://checkout.getnet.cl https://www.mercadopago.cl https://api.mercadopago.com;"
+
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

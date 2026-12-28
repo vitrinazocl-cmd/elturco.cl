@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <title>El Turco para tu Negocio | Portal Mayorista Almacenes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="b2b" class="min-h-screen flex flex-col">
+  <div id="siteHeader"></div>
+  <div id="cartDrawerRoot"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
+    <section class="turco-hero p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Portal B2B · Almacenes, Minimarkets y Empresas</span>
+        <h1 class="font-display text-2xl sm:text-4xl font-extrabold">El Turco para tu Negocio</h1>
+        <p class="text-slate-300 text-sm sm:text-base">
+          Carga rápida por SKU, planificador por presupuesto máximo, listas frecuentes, repetición de compras anteriores y enlace directo con el Cotizador B2B.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/cotizacion.html" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-3 rounded-xl text-sm">Ir al Cotizador B2B</a>
+        <a href="/cliente.html" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-3 rounded-xl text-sm">Mi Cuenta Comercial</a>
+      </div>
+    </section>
+
+    <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200">
+      <button type="button" data-b2b-tab="quick" class="b2b-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#0B1220] text-white cursor-pointer">Compra Rápida (SKU)</button>
+      <button type="button" data-b2b-tab="budget" class="b2b-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold text-slate-700 hover:bg-slate-100 cursor-pointer">Compra por Presupuesto</button>
+      <button type="button" data-b2b-tab="lists" class="b2b-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold text-slate-700 hover:bg-slate-100 cursor-pointer">Listas de Abastecimiento</button>
+      <button type="button" data-b2b-tab="reorder" class="b2b-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold text-slate-700 hover:bg-slate-100 cursor-pointer">Repetir mi Pedido</button>
+    </div>
+
+    <div id="b2bWorkspace" class="space-y-6"></div>
+  </main>
+
+  <div id="siteFooter"></div>
+  <div id="mobileBottomNav"></div>
+
+  <script src="/js/store-core.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <title>Detalle de Producto | Distribuidora El Turco</title>
+  <meta name="description" content="Ficha de producto con precios detalle, escala mayorista por volumen, SKU y disponibilidad en tiempo real." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="producto" class="min-h-screen flex flex-col">
+  <div id="siteHeader"></div>
+  <div id="cartDrawerRoot"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-10">
+    <nav id="productBreadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+      <a href="/" class="hover:text-sky-700">Inicio</a>
+      <span>/</span>
+      <a href="/catalogo.html" class="hover:text-sky-700">Catálogo</a>
+    </nav>
+
+    <div id="productDetailContainer" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">
+      <p class="text-sm text-slate-500">Cargando ficha de producto...</p>
+    </div>
+
+    <section id="relatedProductsSection" class="space-y-5 hidden">
+      <h2 class="font-display text-2xl font-extrabold text-slate-900">Productos Relacionados</h2>
+      <div id="relatedProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <div id="mobileBottomNav"></div>
+
+  <script src="/js/store-core.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

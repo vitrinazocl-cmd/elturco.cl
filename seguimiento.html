@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <title>Seguimiento de Pedido y Despachos | Distribuidora El Turco</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="seguimiento" class="min-h-screen flex flex-col">
+  <div id="siteHeader"></div>
+  <div id="cartDrawerRoot"></div>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-10 space-y-6">
+    <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-4">
+      <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Seguimiento de Pedido</h1>
+      <p class="text-sm text-slate-600">Ingresa tu código de orden (ej. <code>ET-2026-...</code>) para consultar su estado real en bodega y despacho.</p>
+      <form id="trackingForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+        <input id="trackOrderInput" required placeholder="N° de Pedido (ET-2026-...)" class="sm:col-span-5 px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none" />
+        <input id="trackEmailInput" type="email" placeholder="Correo del pedido (opcional si iniciaste sesión)" class="sm:col-span-5 px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none" />
+        <button type="submit" class="sm:col-span-2 bg-[#0B1220] hover:bg-sky-700 text-white font-bold rounded-xl px-4 py-3 text-sm cursor-pointer">Buscar</button>
+      </form>
+      <div id="trackingResult"></div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <div id="mobileBottomNav"></div>
+
+  <script src="/js/store-core.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

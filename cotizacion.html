@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <title>Cotizador Mayorista B2B | Distribuidora El Turco</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="cotizacion" class="min-h-screen flex flex-col">
+  <div id="siteHeader"></div>
+  <div id="cartDrawerRoot"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full">Cotizador Formal Chile · Desglose Neto / IVA 19%</span>
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Cotización Mayorista El Turco</h1>
+        <p class="text-sm text-slate-600 mt-1">Arma tu lista de productos con precios mayoristas reales, imprime/descarga CSV o envíala a nuestro equipo comercial.</p>
+      </div>
+      <div class="flex gap-2 no-print">
+        <button id="btnPrintQuote" type="button" class="border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer">Imprimir / Guardar PDF</button>
+        <button id="btnDownloadQuoteCsv" type="button" class="bg-[#0B1220] hover:bg-sky-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer">Descargar CSV</button>
+      </div>
+    </div>
+
+    <div id="quoteBuilderRoot" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"></div>
+  </main>
+
+  <div id="siteFooter"></div>
+  <div id="mobileBottomNav"></div>
+
+  <script src="/js/store-core.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

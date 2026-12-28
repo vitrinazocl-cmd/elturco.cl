@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <title>Catálogo Mayorista y Detalle | Distribuidora El Turco</title>
+  <meta name="description" content="Catálogo completo de Distribuidora El Turco: limpieza, detergentes, papelería, perfumería, bebé e higiene al detalle y por mayor." />
+  <link rel="canonical" href="https://elturco.cl/catalogo.html" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="catalogo" class="min-h-screen flex flex-col">
+  <div id="siteHeader"></div>
+  <div id="cartDrawerRoot"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <h1 id="catalogHeading" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Catálogo Mayorista y Detalle</h1>
+        <p id="catalogSubheading" class="text-sm text-slate-600 mt-1">Productos reales con escala automática de precio mayorista.</p>
+      </div>
+      <div class="text-xs font-bold bg-amber-50 border border-amber-200 text-amber-900 px-4 py-2.5 rounded-xl shrink-0">
+        Regla Mayorista: Lleva 6+ unidades o supera $60.000
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Filtros -->
+      <aside id="catalogFiltersPanel" class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-5 space-y-4 lg:sticky lg:top-32">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-bold text-sm uppercase tracking-wider text-slate-900">Filtros Reales</h2>
+          <button type="button" id="btnResetFilters" class="text-xs font-bold text-sky-700 hover:underline cursor-pointer">Limpiar</button>
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-slate-700">Buscar producto o SKU</label>
+          <input id="filterSearch" type="search" placeholder="Nombre, SKU, marca..." class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-sky-500" />
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-slate-700">Categoría</label>
+          <select id="filterCategory" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium outline-none">
+            <option value="all">Todas las categorías</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-slate-700">Marca</label>
+          <select id="filterBrand" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium outline-none">
+            <option value="all">Todas las marcas</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-slate-700">Rango Precio Mayorista (CLP)</label>
+          <div class="grid grid-cols-2 gap-2 mt-1">
+            <input id="filterMinPrice" type="number" min="0" placeholder="Mín $" class="px-2.5 py-2 rounded-xl border border-slate-200 text-xs outline-none" />
+            <input id="filterMaxPrice" type="number" min="0" placeholder="Máx $" class="px-2.5 py-2 rounded-xl border border-slate-200 text-xs outline-none" />
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input id="filterInStock" type="checkbox" /> Solo con stock disponible
+          </label>
+          <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input id="filterPromos" type="checkbox" /> Solo ofertas y escalas activas
+          </label>
+        </div>
+
+        <button id="btnApplyFilters" type="button" class="w-full bg-[#0B1220] hover:bg-sky-700 text-white text-xs font-bold py-2.5 rounded-xl cursor-pointer">
+          Aplicar Filtros
+        </button>
+      </aside>
+
+      <!-- Grilla / Lista -->
+      <div class="lg:col-span-9 space-y-4">
+        <div id="catalogCategoryPills" class="flex flex-wrap gap-1.5"></div>
+        <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <span id="catalogCountLabel" class="text-xs sm:text-sm font-semibold text-slate-600 tabular-nums">Cargando catálogo...</span>
+          <div class="flex items-center gap-2.5">
+            <select id="filterSort" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none">
+              <option value="featured">Orden: Destacados</option>
+              <option value="price_asc">Precio: Menor a Mayor</option>
+              <option value="price_desc">Precio: Mayor a Menor</option>
+              <option value="name_asc">Nombre: A - Z</option>
+              <option value="newest">Recién llegados</option>
+              <option value="bestseller">Más vendidos</option>
+            </select>
+            <div class="flex items-center border border-slate-200 rounded-xl overflow-hidden">
+              <button id="btnViewGrid" type="button" class="px-3 py-1.5 text-xs font-bold bg-sky-600 text-white cursor-pointer">Cuadrícula</button>
+              <button id="btnViewList" type="button" class="px-3 py-1.5 text-xs font-bold bg-white text-slate-600 cursor-pointer">Lista</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="fuzzyNotice" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs font-semibold text-amber-900"></div>
+        <div id="catalogResultsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+        <div id="catalogPagination" class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex items-center justify-between gap-4">
+          <button id="btnPrevPage" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer">&larr; Anterior</button>
+          <span id="pageIndicator" class="text-xs font-bold text-slate-600 tabular-nums">Página 1</span>
+          <button id="btnNextPage" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer">Siguiente &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+  <div id="mobileBottomNav"></div>
+
+  <script src="/js/store-core.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

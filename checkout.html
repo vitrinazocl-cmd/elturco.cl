@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <title>Checkout Seguro y Carrito | Distribuidora El Turco</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="checkout" class="min-h-screen flex flex-col">
+  <div id="siteHeader"></div>
+  <div id="cartDrawerRoot"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+          Checkout Seguro SSL · Cálculo Mayorista en Servidor
+        </span>
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Finalizar Compra</h1>
+      </div>
+      <a href="/catalogo.html" class="text-xs font-bold text-sky-700 hover:underline">&larr; Seguir agregando productos</a>
+    </div>
+
+    <div id="checkoutConfirmedPanel" class="hidden"></div>
+
+    <form id="checkoutForm" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Paso 1: Datos & Boleta / Factura SII -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+          <h2 class="font-display font-bold text-lg text-slate-900">1. Datos del Cliente y Documento Tributario (SII)</h2>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center gap-2 p-3 rounded-xl border border-sky-500 bg-sky-50 cursor-pointer text-xs font-bold text-slate-900" id="lblDocBoleta">
+              <input type="radio" name="documentType" value="BOLETA" checked />
+              Boleta Electrónica
+            </label>
+            <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs font-bold text-slate-800" id="lblDocFactura">
+              <input type="radio" name="documentType" value="FACTURA" />
+              Factura Electrónica (RUT Empresa)
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs font-bold text-slate-700">Nombre *</label>
+              <input id="chkFirstName" required class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-sky-500" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-700">Apellido *</label>
+              <input id="chkLastName" required class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-sky-500" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-700">Correo electrónico *</label>
+              <input id="chkEmail" type="email" required class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-sky-500" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-700">Teléfono / WhatsApp *</label>
+              <input id="chkPhone" required placeholder="+56 9 1234 5678" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-sky-500" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-xs font-bold text-slate-700">RUT (obligatorio para Factura)</label>
+              <input id="chkRut" placeholder="12.345.678-5" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-sky-500" />
+            </div>
+          </div>
+
+          <div id="facturaFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+            <div>
+              <label class="text-xs font-bold text-slate-700">Razón Social *</label>
+              <input id="chkBusinessName" placeholder="Ej. Comercializadora Norte SpA" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-700">Giro Comercial *</label>
+              <input id="chkBusinessGiro" placeholder="Ej. Minimarket / Comercio al por menor" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Paso 2: Logística Chile -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+          <h2 class="font-display font-bold text-lg text-slate-900">2. Entrega y Logística en Chile</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-start gap-3 p-4 rounded-2xl border border-sky-500 bg-sky-50 cursor-pointer" id="lblDelDispatch">
+              <input type="radio" name="deliveryMethod" value="DISPATCH" checked class="mt-1" />
+              <div>
+                <p class="font-bold text-sm text-slate-900">Despacho a Domicilio</p>
+                <p class="text-xs text-slate-600">Santiago RM y envío a regiones según tarifa real.</p>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 bg-white cursor-pointer" id="lblDelPickup">
+              <input type="radio" name="deliveryMethod" value="PICKUP" class="mt-1" />
+              <div>
+                <p class="font-bold text-sm text-slate-900">Retiro en Bodega Central ($0)</p>
+                <p class="text-xs text-slate-600">Nueva Central 4431, Conchalí (sin compra mínima).</p>
+              </div>
+            </label>
+          </div>
+
+          <div id="dispatchFields" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div>
+              <label class="text-xs font-bold text-slate-700">Región *</label>
+              <select id="chkRegion" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none"></select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-700">Comuna *</label>
+              <select id="chkComuna" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none"></select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-xs font-bold text-slate-700">Dirección exacta *</label>
+              <input id="chkAddress" placeholder="Calle, número, local o depto" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-xs font-bold text-slate-700">Referencias de entrega</label>
+              <input id="chkReference" placeholder="Ej. Almacén esquina azul, recibir 10:00 a 17:00" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none" />
+            </div>
+          </div>
+
+          <div id="shippingQuoteBanner" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700">
+            Calculando tarifa de despacho...
+          </div>
+        </section>
+
+        <!-- Paso 3: Pasarelas y Medios de Pago -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+          <h2 class="font-display font-bold text-lg text-slate-900">3. Medio de Pago (Listo para Pasarelas API)</h2>
+          <div id="paymentMethodsContainer" class="space-y-3"></div>
+          <div>
+            <label class="text-xs font-bold text-slate-700">Observaciones del pedido</label>
+            <textarea id="chkNotes" rows="2" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none"></textarea>
+          </div>
+        </section>
+      </div>
+
+      <!-- Resumen Sticky -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-6 space-y-4 lg:sticky lg:top-28">
+        <h2 class="font-display font-bold text-lg text-slate-900">Resumen del Pedido</h2>
+        <div id="checkoutCartItems" class="space-y-2.5 max-h-72 overflow-y-auto divide-y divide-slate-100 text-xs"></div>
+
+        <form id="checkoutCouponBox" class="hidden"></form>
+        <div class="flex gap-2">
+          <input id="chkCouponInput" placeholder="Cupón (ej. ALMACEN5)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none" />
+          <button id="btnChkApplyCoupon" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer">Aplicar</button>
+        </div>
+
+        <div id="checkoutTotals" class="border-t border-slate-200 pt-3 space-y-1.5 text-sm"></div>
+        <div id="checkoutErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-bold text-rose-700"></div>
+
+        <button id="btnSubmitCheckout" type="submit" class="w-full bg-[#0B1220] hover:bg-sky-700 text-white font-extrabold py-4 px-5 rounded-xl text-sm cursor-pointer">
+          Confirmar Pedido
+        </button>
+        <p class="text-[11px] text-slate-500 text-center">No almacenamos datos de tarjetas. Validación y stock verificados en servidor.</p>
+      </aside>
+    </form>
+  </main>
+
+  <div id="siteFooter"></div>
+  <div id="mobileBottomNav"></div>
+
+  <script src="/js/store-core.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
