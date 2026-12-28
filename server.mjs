@@ -40,6 +40,8 @@ const MIME_TYPES = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
   ".ico": "image/x-icon",
 };
 
@@ -186,10 +188,31 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const content = await fs.readFile(diskPath);
     const ext = path.extname(diskPath).toLowerCase();
+    const stat = await fs.stat(diskPath);
+    const range = req.headers.range;
+    if (range && (ext === ".mp4" || ext === ".webm")) {
+      const m = range.match(/bytes=(\d+)-(\d*)/);
+      if (m) {
+        const start = Number(m[1]);
+        const end = m[2] ? Math.min(Number(m[2]), stat.size - 1) : stat.size - 1;
+        const { createReadStream } = await import("node:fs");
+        res.writeHead(206, {
+          "Content-Range": `bytes ${start}-${end}/${stat.size}`,
+          "Accept-Ranges": "bytes",
+          "Content-Length": end - start + 1,
+          "Content-Type": MIME_TYPES[ext] || "video/mp4",
+          "Cache-Control": "public, max-age=86400",
+        });
+        createReadStream(diskPath, { start, end }).pipe(res);
+        return;
+      }
+    }
+
+    const content = await fs.readFile(diskPath);
     res.writeHead(200, {
       "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+      "Accept-Ranges": "bytes",
       "Cache-Control": mappedPath.startsWith("/assets/") ? "public, max-age=86400" : "no-cache",
       "X-Frame-Options": "SAMEORIGIN",
       "X-Content-Type-Options": "nosniff",

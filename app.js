@@ -7,14 +7,23 @@
     const slider = document.getElementById("heroMainSlider");
     const track = document.getElementById("heroSliderTrack");
     if (!slider || !track) return;
-    const slides = track.querySelectorAll("a");
+    const slides = Array.from(track.children);
     if (slides.length <= 1) return;
+
+    if (slider.__heroTimer) {
+      clearInterval(slider.__heroTimer);
+      slider.__heroTimer = null;
+    }
+    if (slider.__heroAbort) {
+      slider.__heroAbort.abort();
+    }
+    const ac = new AbortController();
+    slider.__heroAbort = ac;
 
     const dots = slider.querySelectorAll("[data-slide-to]");
     const prevBtn = document.getElementById("heroSlidePrev");
     const nextBtn = document.getElementById("heroSlideNext");
     let current = 0;
-    let timer = null;
     let paused = false;
     let touchStartX = null;
 
@@ -26,19 +35,23 @@
         dot.classList.toggle("is-active", active);
         dot.setAttribute("aria-pressed", active ? "true" : "false");
       });
+      const vid = slides[current]?.querySelector("video");
+      if (vid && vid.paused) {
+        vid.play().catch(() => {});
+      }
     }
 
     function stopAuto() {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
+      if (slider.__heroTimer) {
+        clearInterval(slider.__heroTimer);
+        slider.__heroTimer = null;
       }
     }
 
     function startAuto() {
       stopAuto();
       if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
-      timer = setInterval(() => {
+      slider.__heroTimer = setInterval(() => {
         if (!paused) goTo(current + 1);
       }, 5500);
     }
@@ -47,27 +60,27 @@
       e.preventDefault();
       goTo(current - 1);
       startAuto();
-    });
+    }, { signal: ac.signal });
     nextBtn?.addEventListener("click", (e) => {
       e.preventDefault();
       goTo(current + 1);
       startAuto();
-    });
+    }, { signal: ac.signal });
     dots.forEach((dot) => {
       dot.addEventListener("click", () => {
         goTo(Number(dot.dataset.slideTo || 0));
         startAuto();
-      });
+      }, { signal: ac.signal });
     });
 
-    slider.addEventListener("mouseenter", () => { paused = true; });
-    slider.addEventListener("mouseleave", () => { paused = false; });
-    slider.addEventListener("focusin", () => { paused = true; });
-    slider.addEventListener("focusout", () => { paused = false; });
+    slider.addEventListener("mouseenter", () => { paused = true; }, { signal: ac.signal });
+    slider.addEventListener("mouseleave", () => { paused = false; }, { signal: ac.signal });
+    slider.addEventListener("focusin", () => { paused = true; }, { signal: ac.signal });
+    slider.addEventListener("focusout", () => { paused = false; }, { signal: ac.signal });
 
     slider.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches?.[0]?.clientX ?? null;
-    }, { passive: true });
+    }, { passive: true, signal: ac.signal });
     slider.addEventListener("touchend", (e) => {
       if (touchStartX === null) return;
       const dx = (e.changedTouches?.[0]?.clientX ?? touchStartX) - touchStartX;
@@ -76,7 +89,7 @@
         goTo(dx < 0 ? current + 1 : current - 1);
         startAuto();
       }
-    }, { passive: true });
+    }, { passive: true, signal: ac.signal });
 
     goTo(0);
     startAuto();
@@ -384,6 +397,49 @@
       }
     }
     if (!data) return;
+
+    if (data.commercialVideo?.src) {
+      const track = document.getElementById("heroSliderTrack");
+      const dotsWrap = document.getElementById("heroSliderDots");
+      if (track && !track.querySelector('[data-hero-video-slide="true"]')) {
+        const videoSlide = document.createElement("div");
+        videoSlide.className = "w-full min-w-full shrink-0 relative bg-black aspect-[3/2]";
+        videoSlide.setAttribute("data-hero-video-slide", "true");
+        videoSlide.innerHTML = `
+          <video id="heroCommercialVideo" src="${ET.escapeHtml(data.commercialVideo.src)}" ${data.commercialVideo.poster ? `poster="${ET.escapeHtml(data.commercialVideo.poster)}"` : ""} autoplay muted playsinline loop preload="metadata" class="w-full h-full object-cover block"></video>
+          <button type="button" id="btnHeroVideoMute" class="absolute top-3 right-3 z-10 px-3 py-1.5 rounded-full bg-slate-950/75 border border-white/25 text-white text-[11px] font-bold hover:bg-slate-900 transition-colors cursor-pointer">Activar sonido</button>
+        `;
+        track.prepend(videoSlide);
+
+        if (dotsWrap) {
+          const videoDot = document.createElement("button");
+          videoDot.type = "button";
+          videoDot.setAttribute("aria-label", "Ver comercial oficial El Turco");
+          videoDot.className = "hero-slider-dot is-active";
+          dotsWrap.prepend(videoDot);
+          Array.from(dotsWrap.children).forEach((dot, idx) => {
+            dot.dataset.slideTo = String(idx);
+            const active = idx === 0;
+            dot.classList.toggle("is-active", active);
+            dot.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        }
+
+        const vidEl = document.getElementById("heroCommercialVideo");
+        const muteBtn = document.getElementById("btnHeroVideoMute");
+        muteBtn?.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!vidEl) return;
+          vidEl.muted = !vidEl.muted;
+          if (!vidEl.muted && vidEl.paused) {
+            vidEl.play().catch(() => {});
+          }
+          muteBtn.textContent = vidEl.muted ? "Activar sonido" : "Silenciar";
+        });
+        initHeroSlider();
+      }
+    }
 
     // Hero dynamic banner & featured star product
     const heroBanner = data.banners?.[0];
