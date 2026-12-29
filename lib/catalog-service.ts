@@ -5,15 +5,27 @@ import { prisma, ensureSqliteWal } from "./prisma";
 import { normalizeSearchText } from "./format";
 
 export function getCommercialVideoMeta() {
-  const heroAbs = path.resolve(process.cwd(), "assets", "video", "el-turco-comercial-hero.mp4");
-  if (!fsSync.existsSync(heroAbs)) return null;
-  const posterAbs = path.resolve(process.cwd(), "assets", "video", "el-turco-comercial-poster.jpg");
-  const masterAbs = path.resolve(process.cwd(), "assets", "video", "el-turco-comercial-4k.mp4");
-  return {
-    src: "/assets/video/el-turco-comercial-hero.mp4",
-    poster: fsSync.existsSync(posterAbs) ? "/assets/video/el-turco-comercial-poster.jpg" : undefined,
-    master4k: fsSync.existsSync(masterAbs) ? "/assets/video/el-turco-comercial-4k.mp4" : undefined,
-  };
+  const campaignHeroAbs = path.resolve(process.cwd(), "assets", "video", "el-turco-comercial-hero.mp4");
+  if (fsSync.existsSync(campaignHeroAbs)) {
+    const posterAbs = path.resolve(process.cwd(), "assets", "video", "el-turco-comercial-poster.jpg");
+    const masterAbs = path.resolve(process.cwd(), "assets", "video", "el-turco-comercial-4k.mp4");
+    return {
+      src: "/assets/video/el-turco-comercial-hero.mp4",
+      poster: fsSync.existsSync(posterAbs) ? "/assets/video/el-turco-comercial-poster.jpg" : undefined,
+      master4k: fsSync.existsSync(masterAbs) ? "/assets/video/el-turco-comercial-4k.mp4" : undefined,
+    };
+  }
+
+  const omoHeroAbs = path.resolve(process.cwd(), "assets", "video", "omo-diluir-3-pasos.mp4");
+  if (fsSync.existsSync(omoHeroAbs)) {
+    const omoPosterAbs = path.resolve(process.cwd(), "assets", "video", "omo-diluir-3-pasos-poster.webp");
+    return {
+      src: "/assets/video/omo-diluir-3-pasos.mp4",
+      poster: fsSync.existsSync(omoPosterAbs) ? "/assets/video/omo-diluir-3-pasos-poster.webp" : undefined,
+    };
+  }
+
+  return null;
 }
 
 export interface CatalogQueryParams {

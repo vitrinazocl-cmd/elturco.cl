@@ -11,6 +11,7 @@
     if (slides.length <= 1) return;
 
     if (slider.__heroTimer) {
+      clearTimeout(slider.__heroTimer);
       clearInterval(slider.__heroTimer);
       slider.__heroTimer = null;
     }
@@ -23,11 +24,72 @@
     const dots = slider.querySelectorAll("[data-slide-to]");
     const prevBtn = document.getElementById("heroSlidePrev");
     const nextBtn = document.getElementById("heroSlideNext");
+    const reducedMotion = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
     let current = 0;
     let paused = false;
     let touchStartX = null;
 
-    function goTo(idx) {
+    function stopAuto() {
+      if (slider.__heroTimer) {
+        clearTimeout(slider.__heroTimer);
+        clearInterval(slider.__heroTimer);
+        slider.__heroTimer = null;
+      }
+    }
+
+    function activateHeroVideo(vid) {
+      if (!vid) return;
+      const showVid = () => {
+        vid.classList.remove("opacity-0");
+        vid.classList.add("opacity-100");
+      };
+      if (!vid.__heroShowBound) {
+        vid.__heroShowBound = true;
+        vid.addEventListener("loadeddata", showVid, { signal: ac.signal });
+        vid.addEventListener("playing", showVid, { signal: ac.signal });
+        vid.addEventListener("canplay", showVid, { signal: ac.signal });
+      }
+      if (!vid.getAttribute("src") && vid.dataset.src) {
+        vid.preload = "auto";
+        vid.src = vid.dataset.src;
+        vid.load();
+      }
+      if (vid.readyState >= 2) {
+        showVid();
+      }
+      slides.forEach((s) => {
+        s.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+          img.loading = "eager";
+        });
+      });
+      if (vid.paused) {
+        vid.play().catch(() => {});
+      }
+    }
+
+    function scheduleNext() {
+      stopAuto();
+      if (reducedMotion || paused) return;
+      const activeSlide = slides[current];
+      const activeVid = activeSlide?.querySelector("video");
+      if (activeVid) {
+        if (!activeVid.muted) return;
+        const waitMs =
+          Number.isFinite(activeVid.duration) && activeVid.duration > 1
+            ? Math.ceil(activeVid.duration * 1000) + 1200
+            : 22000;
+        slider.__heroTimer = setTimeout(() => {
+          if (!paused && activeVid.muted) goTo(current + 1);
+        }, waitMs);
+        return;
+      }
+      slider.__heroTimer = setTimeout(() => {
+        if (!paused) goTo(current + 1);
+      }, 5500);
+    }
+
+    function goTo(idx, fromManual = false) {
+      const prevIdx = current;
       current = ((idx % slides.length) + slides.length) % slides.length;
       track.style.transform = `translateX(-${current * 100}%)`;
       dots.forEach((dot, i) => {
@@ -35,48 +97,106 @@
         dot.classList.toggle("is-active", active);
         dot.setAttribute("aria-pressed", active ? "true" : "false");
       });
-      const vid = slides[current]?.querySelector("video");
-      if (vid && vid.paused) {
-        vid.play().catch(() => {});
-      }
-    }
 
-    function stopAuto() {
-      if (slider.__heroTimer) {
-        clearInterval(slider.__heroTimer);
-        slider.__heroTimer = null;
-      }
+      slides.forEach((slide, i) => {
+        if (i === current) {
+          slide.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+            img.loading = "eager";
+          });
+        }
+        const vid = slide.querySelector("video");
+        if (!vid) return;
+        if (i === current) {
+          if ((prevIdx !== current || vid.ended || fromManual) && vid.currentTime > 1 && prevIdx !== current) {
+            try {
+              vid.currentTime = 0;
+            } catch {}
+          }
+          if (vid.getAttribute("src") || fromManual) {
+            activateHeroVideo(vid);
+          }
+        } else if (!vid.paused) {
+          vid.pause();
+        }
+      });
+
+      scheduleNext();
     }
 
     function startAuto() {
-      stopAuto();
-      if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
-      slider.__heroTimer = setInterval(() => {
-        if (!paused) goTo(current + 1);
-      }, 5500);
+      scheduleNext();
+    }
+
+    const vidEl = document.getElementById("heroCommercialVideo");
+    const muteBtn = document.getElementById("btnHeroVideoMute");
+    if (vidEl) {
+      const triggerEarly = () => {
+        if (slides[current]?.querySelector("video") === vidEl && !reducedMotion) {
+          activateHeroVideo(vidEl);
+        }
+      };
+      slider.addEventListener("pointerenter", triggerEarly, { once: true, signal: ac.signal });
+      window.addEventListener("scroll", triggerEarly, { once: true, passive: true, signal: ac.signal });
+      const queueVideoStart = () => {
+        if (slides[current]?.querySelector("video") !== vidEl || reducedMotion) return;
+        setTimeout(triggerEarly, 2400);
+      };
+      if (document.readyState === "complete") {
+        queueVideoStart();
+      } else {
+        window.addEventListener("load", queueVideoStart, { once: true, signal: ac.signal });
+      }
+      vidEl.addEventListener(
+        "ended",
+        () => {
+          const activeVid = slides[current]?.querySelector("video");
+          if (activeVid === vidEl && !paused && vidEl.muted && !reducedMotion) {
+            goTo(current + 1);
+          }
+        },
+        { signal: ac.signal }
+      );
+    }
+    if (vidEl && muteBtn) {
+      muteBtn.textContent = vidEl.muted ? "Activar sonido" : "Silenciar";
+      muteBtn.setAttribute("aria-pressed", vidEl.muted ? "false" : "true");
+      muteBtn.addEventListener(
+        "click",
+        (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          vidEl.muted = !vidEl.muted;
+          activateHeroVideo(vidEl);
+          muteBtn.textContent = vidEl.muted ? "Activar sonido" : "Silenciar";
+          muteBtn.setAttribute("aria-pressed", vidEl.muted ? "false" : "true");
+          muteBtn.setAttribute(
+            "aria-label",
+            vidEl.muted ? "Activar sonido del video OMO para diluir" : "Silenciar video OMO para diluir"
+          );
+          scheduleNext();
+        },
+        { signal: ac.signal }
+      );
     }
 
     prevBtn?.addEventListener("click", (e) => {
       e.preventDefault();
-      goTo(current - 1);
-      startAuto();
+      goTo(current - 1, true);
     }, { signal: ac.signal });
     nextBtn?.addEventListener("click", (e) => {
       e.preventDefault();
-      goTo(current + 1);
-      startAuto();
+      goTo(current + 1, true);
     }, { signal: ac.signal });
     dots.forEach((dot) => {
       dot.addEventListener("click", () => {
-        goTo(Number(dot.dataset.slideTo || 0));
-        startAuto();
+        goTo(Number(dot.dataset.slideTo || 0), true);
       }, { signal: ac.signal });
     });
 
-    slider.addEventListener("mouseenter", () => { paused = true; }, { signal: ac.signal });
-    slider.addEventListener("mouseleave", () => { paused = false; }, { signal: ac.signal });
-    slider.addEventListener("focusin", () => { paused = true; }, { signal: ac.signal });
-    slider.addEventListener("focusout", () => { paused = false; }, { signal: ac.signal });
+    slider.addEventListener("mouseenter", () => { paused = true; stopAuto(); }, { signal: ac.signal });
+    slider.addEventListener("mouseleave", () => { paused = false; startAuto(); }, { signal: ac.signal });
+    slider.addEventListener("focusin", () => { paused = true; stopAuto(); }, { signal: ac.signal });
+    slider.addEventListener("focusout", () => { paused = false; startAuto(); }, { signal: ac.signal });
 
     slider.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches?.[0]?.clientX ?? null;
@@ -86,13 +206,11 @@
       const dx = (e.changedTouches?.[0]?.clientX ?? touchStartX) - touchStartX;
       touchStartX = null;
       if (Math.abs(dx) >= 40) {
-        goTo(dx < 0 ? current + 1 : current - 1);
-        startAuto();
+        goTo(dx < 0 ? current + 1 : current - 1, true);
       }
     }, { passive: true, signal: ac.signal });
 
     goTo(0);
-    startAuto();
   }
 
   function mountLiveCatalogEngine(opts) {
@@ -426,15 +544,15 @@
         videoSlide.className = "w-full min-w-full shrink-0 relative bg-black aspect-[3/2]";
         videoSlide.setAttribute("data-hero-video-slide", "true");
         videoSlide.innerHTML = `
-          <video id="heroCommercialVideo" src="${ET.escapeHtml(data.commercialVideo.src)}" ${data.commercialVideo.poster ? `poster="${ET.escapeHtml(data.commercialVideo.poster)}"` : ""} autoplay muted playsinline loop preload="metadata" class="w-full h-full object-cover block"></video>
-          <button type="button" id="btnHeroVideoMute" class="absolute top-3 right-3 z-10 px-3 py-1.5 rounded-full bg-slate-950/75 border border-white/25 text-white text-[11px] font-bold hover:bg-slate-900 transition-colors cursor-pointer">Activar sonido</button>
+          <video id="heroCommercialVideo" src="${ET.escapeHtml(data.commercialVideo.src)}" ${data.commercialVideo.poster ? `poster="${ET.escapeHtml(data.commercialVideo.poster)}"` : ""} autoplay muted playsinline preload="metadata" class="w-full h-full object-cover block"></video>
+          <button type="button" id="btnHeroVideoMute" class="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 px-3 py-1 rounded-full bg-slate-950/75 border border-white/25 text-white text-[11px] font-bold hover:bg-slate-900 transition-colors cursor-pointer">Activar sonido</button>
         `;
         track.prepend(videoSlide);
 
         if (dotsWrap) {
           const videoDot = document.createElement("button");
           videoDot.type = "button";
-          videoDot.setAttribute("aria-label", "Ver comercial oficial El Turco");
+          videoDot.setAttribute("aria-label", "Ver video OMO para diluir en 3 pasos");
           videoDot.className = "hero-slider-dot is-active";
           dotsWrap.prepend(videoDot);
           Array.from(dotsWrap.children).forEach((dot, idx) => {
@@ -445,18 +563,6 @@
           });
         }
 
-        const vidEl = document.getElementById("heroCommercialVideo");
-        const muteBtn = document.getElementById("btnHeroVideoMute");
-        muteBtn?.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          if (!vidEl) return;
-          vidEl.muted = !vidEl.muted;
-          if (!vidEl.muted && vidEl.paused) {
-            vidEl.play().catch(() => {});
-          }
-          muteBtn.textContent = vidEl.muted ? "Activar sonido" : "Silenciar";
-        });
         initHeroSlider();
       }
     }

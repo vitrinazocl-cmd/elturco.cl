@@ -79,6 +79,8 @@ export async function runE2E() {
     "/js/store-core.js",
     "/assets/banners/turco-omo-diluir.jpeg",
     "/assets/banners/turco-confort.jpeg",
+    "/assets/video/omo-diluir-3-pasos.mp4",
+    "/assets/video/omo-diluir-3-pasos-poster.webp",
     "/assets/brand/elturco-logo-original.png",
     "/assets/products/ariel-capsulas-pods-152-45f851.jpg",
     "/api/catalog/export?format=xlsx",

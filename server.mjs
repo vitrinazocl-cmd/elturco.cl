@@ -230,7 +230,7 @@ const server = http.createServer(async (req, res) => {
           "Accept-Ranges": "bytes",
           "Content-Length": end - start + 1,
           "Content-Type": MIME_TYPES[ext] || "video/mp4",
-          "Cache-Control": "public, max-age=86400",
+          "Cache-Control": "public, max-age=31536000, immutable",
         });
         createReadStream(diskPath, { start, end }).pipe(res);
         return;

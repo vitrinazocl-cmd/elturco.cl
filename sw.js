@@ -1,9 +1,10 @@
-const CACHE_NAME = "elturco-ultra-hd-v202704";
+const CACHE_NAME = "elturco-ultra-hd-v202706";
 const STATIC_ASSETS = [
-  "/styles.css?v=202704",
+  "/styles.css?v=202706",
   "/js/store-core.js?v=202704",
-  "/app.js?v=202704",
+  "/app.js?v=202706",
   "/favicon.svg",
+  "/assets/video/omo-diluir-3-pasos-poster.webp",
   "/assets/banners/turco-omo-diluir.webp",
   "/assets/banners/turco-omo-diluir-540w.webp",
   "/assets/banners/turco-confort.webp",
@@ -53,6 +54,7 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/assets/thumbs/") ||
     url.pathname.startsWith("/assets/brands/") ||
     url.pathname.startsWith("/assets/banners/") ||
+    (url.pathname.startsWith("/assets/video/") && url.pathname.endsWith(".webp")) ||
     url.pathname === "/favicon.svg" ||
     ((url.pathname.endsWith(".css") || url.pathname.endsWith(".js")) && url.search.includes("v="));
 

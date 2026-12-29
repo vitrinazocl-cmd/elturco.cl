@@ -10,10 +10,10 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/banners/turco-omo-diluir-540w.webp 540w, /assets/banners/turco-omo-diluir.webp 891w" imagesizes="(max-width: 1023px) 95vw, 680px" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="/assets/video/omo-diluir-3-pasos-poster.webp" fetchpriority="high" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" /></noscript>
-  <link rel="stylesheet" href="/styles.css?v=202704" />
+  <link rel="stylesheet" href="/styles.css?v=202706" />
   <script>
     (function () {
       if (typeof fetch !== "function") return;
@@ -97,19 +97,56 @@
         </div>
       </aside>
 
-      <!-- Centro: SLIDE PRINCIPAL con Banners Oficiales de Marca + CTA Catálogo -->
+      <!-- Centro: SLIDE PRINCIPAL con Video OMO 3 Pasos + Banners Oficiales + CTA Catálogo -->
       <div id="heroMainSlider" role="region" aria-roledescription="carousel" aria-label="Slide principal El Turco" class="lg:col-span-6 relative rounded-3xl overflow-hidden bg-slate-950 border border-slate-200 shadow-xl group select-none">
         <div id="heroSliderTrack" class="flex transition-transform duration-500 ease-out">
+          <div data-hero-video-slide="true" class="w-full min-w-full shrink-0 relative bg-[#f3f6f9] aspect-[3/2]">
+            <img
+              id="heroVideoPosterImg"
+              src="/assets/video/omo-diluir-3-pasos-poster.webp"
+              alt="Nuevo OMO líquido para diluir — Rinde 3 litros en 3 pasos"
+              width="720"
+              height="480"
+              fetchpriority="high"
+              decoding="sync"
+              class="w-full h-full object-cover object-center block"
+            />
+            <video
+              id="heroCommercialVideo"
+              data-src="/assets/video/omo-diluir-3-pasos.mp4"
+              poster="/assets/video/omo-diluir-3-pasos-poster.webp"
+              width="720"
+              height="480"
+              muted
+              playsinline
+              preload="none"
+              aria-label="Video Solo en 3 pasos, Nuevo OMO líquido para diluir"
+              class="absolute inset-0 w-full h-full object-cover object-center block opacity-0 transition-opacity duration-300"
+            ></video>
+            <a
+              href="/index.html?q=omo+diluir#productos"
+              data-slide-filter="omo diluir"
+              aria-label="Ver OMO Diluir en el catálogo"
+              class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 px-2.5 py-1 rounded-full bg-slate-950/75 border border-white/25 text-amber-300 text-[10px] sm:text-[11px] font-extrabold tracking-wide hover:bg-slate-900 transition-colors backdrop-blur-xs shadow-sm"
+            >Ver OMO Diluir &rarr;</a>
+            <button
+              type="button"
+              id="btnHeroVideoMute"
+              aria-label="Activar sonido del video OMO para diluir"
+              aria-pressed="false"
+              class="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 px-3 py-1 rounded-full bg-slate-950/75 border border-white/25 text-white text-[10px] sm:text-[11px] font-bold hover:bg-slate-900 transition-colors cursor-pointer backdrop-blur-xs shadow-sm"
+            >Activar sonido</button>
+          </div>
           <a href="/index.html?q=omo+diluir#productos" data-slide-filter="omo diluir" class="w-full min-w-full shrink-0 block focus:outline-none" aria-label="Turco Oferta OMO para diluir $3.390 — Llévatelo ahora">
             <picture>
               <source type="image/webp" srcset="/assets/banners/turco-omo-diluir-540w.webp 540w, /assets/banners/turco-omo-diluir.webp 891w" sizes="(max-width: 1023px) 95vw, 680px" />
-              <img src="/assets/banners/turco-omo-diluir.jpeg" alt="Turco Oferta OMO para Diluir $3.390 — Llévatelo ahora" width="891" height="618" fetchpriority="high" decoding="async" class="w-full aspect-[3/2] object-cover object-center block" />
+              <img src="/assets/banners/turco-omo-diluir.jpeg" alt="Turco Oferta OMO para Diluir $3.390 — Llévatelo ahora" width="891" height="618" loading="lazy" fetchpriority="low" decoding="async" class="w-full aspect-[3/2] object-cover object-center block" />
             </picture>
           </a>
           <a href="/index.html?q=confort#productos" data-slide-filter="confort" class="w-full min-w-full shrink-0 block focus:outline-none" aria-label="Encuentra toda la variedad de la marca Confort al mejor precio — Llévatelo ahora">
             <picture>
               <source type="image/webp" srcset="/assets/banners/turco-confort-540w.webp 540w, /assets/banners/turco-confort.webp 908w" sizes="(max-width: 1023px) 95vw, 680px" />
-              <img src="/assets/banners/turco-confort.jpeg" alt="Encuentra toda la variedad de la marca Confort al mejor precio en El Turco — Llévatelo ahora" width="908" height="623" loading="eager" fetchpriority="low" decoding="async" class="w-full aspect-[3/2] object-cover object-center block" />
+              <img src="/assets/banners/turco-confort.jpeg" alt="Encuentra toda la variedad de la marca Confort al mejor precio en El Turco — Llévatelo ahora" width="908" height="623" loading="lazy" fetchpriority="low" decoding="async" class="w-full aspect-[3/2] object-cover object-center block" />
             </picture>
           </a>
         </div>
@@ -119,8 +156,9 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
           </button>
           <div id="heroSliderDots" class="inline-flex items-center gap-1 px-0.5">
-            <button type="button" data-slide-to="0" aria-label="Ver oferta OMO para Diluir" aria-pressed="true" class="hero-slider-dot is-active"></button>
-            <button type="button" data-slide-to="1" aria-label="Ver oferta marca Confort" aria-pressed="false" class="hero-slider-dot"></button>
+            <button type="button" data-slide-to="0" aria-label="Ver video Solo en 3 pasos OMO para Diluir" aria-pressed="true" class="hero-slider-dot is-active"></button>
+            <button type="button" data-slide-to="1" aria-label="Ver oferta OMO para Diluir" aria-pressed="false" class="hero-slider-dot"></button>
+            <button type="button" data-slide-to="2" aria-label="Ver oferta marca Confort" aria-pressed="false" class="hero-slider-dot"></button>
           </div>
           <button type="button" id="heroSlideNext" aria-label="Siguiente banner" class="w-7 h-7 rounded-full hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
@@ -373,6 +411,6 @@
   <div id="mobileBottomNav"></div>
 
   <script defer src="/js/store-core.js?v=202704"></script>
-  <script defer src="/app.js?v=202704"></script>
+  <script defer src="/app.js?v=202706"></script>
 </body>
 </html>
