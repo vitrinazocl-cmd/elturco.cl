@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@source "../../index.html";
+@source "../../catalogo.html";
+@source "../../producto.html";
+@source "../../checkout.html";
+@source "../../para-tu-negocio.html";
+@source "../../cotizacion.html";
+@source "../../cliente.html";
+@source "../../seguimiento.html";
+@source "../../comparar.html";
+@source "../../admin.html";
+@source "../../nosotros.html";
+@source "../../contacto.html";
+@source "../../terminos.html";
+@source "../../privacidad.html";
+@source "../**/*.js";
+
+@layer base {
+  *, ::after, ::before, ::backdrop {
+    border-color: #e2e8f0;
+  }
+
+  :root {
+    --turco-navy: #0b1220;
+    --turco-navy-2: #11223b;
+    --turco-cyan: #0284c7;
+    --turco-cyan-bright: #0ea5e9;
+    --turco-amber: #d97706;
+    --turco-amber-soft: #fef3c7;
+    --turco-emerald: #059669;
+    --turco-bg: #f1f5f9;
+    --turco-surface: #ffffff;
+    --turco-border: #e2e8f0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--turco-bg);
+    color: #0f172a;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #0ea5e9;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* CLS prevention reservations before deferred shell hydration */
+#siteHeader {
+  min-height: 239px;
+  background-color: #0b1220;
+}
+@media (min-width: 768px) {
+  #siteHeader {
+    min-height: 152px;
+  }
+}
+@media (min-width: 1024px) {
+  #siteHeader {
+    min-height: 197px;
+  }
+}
+#homeBrandsMarquee {
+  min-height: 46px;
+}
+#heroStarProduct {
+  min-height: 92px;
+}
+
+.turco-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Ultra-HD Retail Surfaces & Hero Depth */
+.turco-hero {
+  background: radial-gradient(circle at 18% 12%, rgba(14, 165, 233, 0.22), transparent 45%),
+              linear-gradient(145deg, #090f1c 0%, #102442 54%, #0b3a56 100%);
+  color: #ffffff;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 22px 44px -18px rgba(11, 18, 32, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Accessible >=24x24px Slider Dots with sleek centered pill indicator */
+.hero-slider-dot {
+  position: relative;
+  min-width: 24px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hero-slider-dot::after {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.48);
+  transition: width 0.22s ease, background-color 0.22s ease;
+}
+
+.hero-slider-dot.is-active::after {
+  width: 26px;
+  background: #fbbf24;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.55);
+}
+
+/* Ultra-HD Product Cards & Rendering Containment */
+.product-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 1.125rem;
+  box-shadow: 0 2px 10px -4px rgba(11, 18, 32, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.22s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+}
+
+.product-card:hover {
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -14px rgba(11, 18, 32, 0.16), 0 0 0 1px rgba(56, 189, 248, 0.2);
+}
+
+/* Tactile Buttons & Tier Pills */
+.tier-pill {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  border-radius: 0.625rem;
+  padding: 0.3rem 0.25rem;
+  font-size: 10px;
+  line-height: 1.25;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+@media (min-width: 640px) {
+  .tier-pill {
+    font-size: 11px;
+    padding: 0.35rem 0.35rem;
+  }
+}
+
+.tier-pill:hover {
+  border-color: #38bdf8;
+  background: #f0f9ff;
+}
+
+.tier-pill:active {
+  transform: scale(0.97);
+}
+
+.tier-pill.active {
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+  border-color: #f59e0b;
+  color: #78350f;
+  box-shadow: 0 2px 8px -3px rgba(245, 158, 11, 0.45);
+}
+
+.tier-pill.active-retail {
+  background: linear-gradient(180deg, #0f172a 0%, #0b1220 100%);
+  border-color: #0b1220;
+  color: #ffffff;
+  box-shadow: 0 3px 10px -4px rgba(11, 18, 32, 0.45);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Eleodoro-style horizontal navigation pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.nav-pill-eleodoro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.78);
+  color: #f1f5f9;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+.nav-pill-eleodoro:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.nav-pill-eleodoro:active {
+  transform: scale(0.97);
+}
+
+.nav-pill-eleodoro.is-active {
+  background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+  border-color: #facc15;
+  color: #0b1220;
+  box-shadow: 0 4px 14px -4px rgba(250, 204, 21, 0.55);
+}
+
+.nav-pill-eleodoro.pill-amber {
+  border-color: rgba(245, 158, 11, 0.65);
+  color: #fcd34d;
+}
+.nav-pill-eleodoro.pill-amber:hover {
+  background: rgba(245, 158, 11, 0.22);
+}
+
+.nav-pill-eleodoro.pill-emerald {
+  border-color: rgba(16, 185, 129, 0.65);
+  color: #6ee7b7;
+}
+.nav-pill-eleodoro.pill-emerald:hover {
+  background: rgba(16, 185, 129, 0.22);
+}
+
+.nav-pill-eleodoro.pill-rose {
+  border-color: rgba(244, 63, 94, 0.65);
+  color: #fda4af;
+}
+.nav-pill-eleodoro.pill-rose:hover {
+  background: rgba(244, 63, 94, 0.22);
+}
+
+.nav-pill-eleodoro.pill-sky {
+  border-color: rgba(56, 189, 248, 0.72);
+  color: #7dd3fc;
+}
+.nav-pill-eleodoro.pill-sky:hover {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.turco-marquee-viewport {
+  overflow: hidden;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.turco-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 2.5rem;
+  animation: turco-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.turco-marquee-viewport:hover .turco-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes turco-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turco-marquee-track {
+    animation: none;
+  }
+  .product-card:hover,
+  .nav-pill-eleodoro:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

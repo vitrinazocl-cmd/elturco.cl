@@ -7,9 +7,13 @@
   <title>Distribuidora El Turco | Venta Mayorista y Detalle de Aseo y Perfumería en Chile</title>
   <meta name="description" content="Todo lo que necesitas para tu negocio, en un solo lugar. Distribuidora mayorista de aseo, detergentes, limpieza, papelería y perfumería en Conchalí, Santiago, con despachos a todo Chile." />
   <link rel="canonical" href="https://elturco.cl/" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/banners/turco-omo-diluir-540w.webp 540w, /assets/banners/turco-omo-diluir.webp 891w" imagesizes="(max-width: 1023px) 95vw, 680px" fetchpriority="high" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" /></noscript>
+  <link rel="stylesheet" href="/styles.css?v=202702" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,28 +72,35 @@
       <div id="heroMainSlider" role="region" aria-roledescription="carousel" aria-label="Slide principal El Turco" class="lg:col-span-6 relative rounded-3xl overflow-hidden bg-slate-950 border border-slate-200 shadow-xl group select-none">
         <div id="heroSliderTrack" class="flex transition-transform duration-500 ease-out">
           <a href="/index.html?q=omo+diluir#productos" data-slide-filter="omo diluir" class="w-full min-w-full shrink-0 block focus:outline-none" aria-label="Turco Oferta OMO para diluir $3.390 — Llévatelo ahora">
-            <img src="/assets/banners/turco-omo-diluir.jpeg" alt="Turco Oferta OMO para Diluir $3.390 — Llévatelo ahora" width="891" height="618" fetchpriority="high" decoding="async" class="w-full aspect-[3/2] object-cover object-center block" />
+            <picture>
+              <source type="image/webp" srcset="/assets/banners/turco-omo-diluir-540w.webp 540w, /assets/banners/turco-omo-diluir.webp 891w" sizes="(max-width: 1023px) 95vw, 680px" />
+              <img src="/assets/banners/turco-omo-diluir.jpeg" alt="Turco Oferta OMO para Diluir $3.390 — Llévatelo ahora" width="891" height="618" fetchpriority="high" decoding="async" class="w-full aspect-[3/2] object-cover object-center block" />
+            </picture>
           </a>
           <a href="/index.html?q=confort#productos" data-slide-filter="confort" class="w-full min-w-full shrink-0 block focus:outline-none" aria-label="Encuentra toda la variedad de la marca Confort al mejor precio — Llévatelo ahora">
-            <img src="/assets/banners/turco-confort.jpeg" alt="Encuentra toda la variedad de la marca Confort al mejor precio en El Turco — Llévatelo ahora" width="908" height="623" loading="eager" decoding="async" class="w-full aspect-[3/2] object-cover object-center block" />
+            <picture>
+              <source type="image/webp" srcset="/assets/banners/turco-confort-540w.webp 540w, /assets/banners/turco-confort.webp 908w" sizes="(max-width: 1023px) 95vw, 680px" />
+              <img src="/assets/banners/turco-confort.jpeg" alt="Encuentra toda la variedad de la marca Confort al mejor precio en El Turco — Llévatelo ahora" width="908" height="623" loading="eager" fetchpriority="low" decoding="async" class="w-full aspect-[3/2] object-cover object-center block" />
+            </picture>
           </a>
         </div>
 
-        <div id="heroSliderControls" class="absolute bottom-3 left-3 sm:left-4 z-10 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 rounded-full bg-slate-950/70 border border-white/20 backdrop-blur-xs shadow-lg">
+        <div id="heroSliderControls" class="absolute bottom-3 left-3 sm:left-4 z-10 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 rounded-full bg-slate-950/75 border border-white/25 backdrop-blur-xs shadow-lg">
           <button type="button" id="heroSlidePrev" aria-label="Banner anterior" class="w-7 h-7 rounded-full hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer">
-            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
           </button>
-          <div id="heroSliderDots" class="inline-flex items-center gap-1.5 px-1">
+          <div id="heroSliderDots" class="inline-flex items-center gap-1 px-0.5">
             <button type="button" data-slide-to="0" aria-label="Ver oferta OMO para Diluir" aria-pressed="true" class="hero-slider-dot is-active"></button>
             <button type="button" data-slide-to="1" aria-label="Ver oferta marca Confort" aria-pressed="false" class="hero-slider-dot"></button>
           </div>
           <button type="button" id="heroSlideNext" aria-label="Siguiente banner" class="w-7 h-7 rounded-full hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer">
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
           </button>
         </div>
 
         <a href="#productos" id="sliderCatalogBtn" class="hidden sm:inline-flex items-center gap-1.5 absolute bottom-3 right-3 sm:right-4 z-10 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] uppercase tracking-wider px-4 py-2 rounded-full shadow-lg transition-all">
-          <i data-lucide="store" class="w-3.5 h-3.5"></i> CATÁLOGO
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>
+          <span>CATÁLOGO</span>
         </a>
       </div>
 
@@ -107,7 +118,7 @@
             </div>
           </div>
           <div id="heroStarProduct" class="rounded-2xl bg-white text-slate-900 p-3 flex items-center gap-3 shadow-md">
-            <p class="text-xs text-slate-500">Cargando producto destacado...</p>
+            <p class="text-xs text-slate-600">Cargando producto destacado...</p>
           </div>
         </div>
 
@@ -151,24 +162,24 @@
       </div>
 
       <!-- Barra de controles rápidos estilo supermercado/mayorista -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
-          <input id="homeFilterSearch" type="search" placeholder="Filtrar rápido por nombre, marca o SKU..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-sky-500" />
-          <select id="homeFilterCategory" aria-label="Filtrar por categoría" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none max-w-full">
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-xs">
+        <div class="flex flex-wrap items-center gap-2 w-full lg:flex-1 min-w-0">
+          <input id="homeFilterSearch" type="search" aria-label="Filtrar rápido por nombre, marca o SKU" placeholder="Filtrar rápido por nombre, marca o SKU..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-sky-500" />
+          <select id="homeFilterCategory" aria-label="Filtrar por categoría" class="w-full sm:w-auto sm:max-w-[210px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none">
             <option value="all">Todas las categorías</option>
           </select>
-          <select id="homeFilterBrand" aria-label="Filtrar por marca" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none max-w-full">
+          <select id="homeFilterBrand" aria-label="Filtrar por marca" class="w-full sm:w-auto sm:max-w-[190px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none">
             <option value="all">Todas las marcas</option>
           </select>
-          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 px-2 cursor-pointer">
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 px-2 py-1 cursor-pointer">
             <input id="homeFilterInStock" type="checkbox" /> Con stock
           </label>
-          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 px-2 cursor-pointer">
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 px-2 py-1 cursor-pointer">
             <input id="homeFilterPromos" type="checkbox" /> Solo ofertas
           </label>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0 w-full lg:w-auto">
           <select id="homeFilterSort" aria-label="Ordenar productos" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none">
             <option value="featured">Orden: Destacados</option>
             <option value="price_asc">Precio: Menor a Mayor</option>
@@ -203,14 +214,17 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="/api/catalog/export?format=xlsx" class="inline-flex items-center gap-2 bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-6 py-3.5 rounded-full text-xs sm:text-sm shadow-md transition-all">
-          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Descargar Catálogo Oficial Excel (.xlsx)
+        <a href="/api/catalog/export?format=xlsx" class="inline-flex items-center gap-2 bg-sky-700 hover:bg-sky-800 text-white font-extrabold px-6 py-3.5 rounded-full text-xs sm:text-sm shadow-md transition-all">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
+          <span>Descargar Catálogo Oficial Excel (.xlsx)</span>
         </a>
-        <a href="/api/catalog/export?format=csv" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3.5 rounded-full text-xs sm:text-sm shadow-md transition-all">
-          <i data-lucide="download" class="w-4 h-4"></i> Descargar Lista CSV
+        <a href="/api/catalog/export?format=csv" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold px-6 py-3.5 rounded-full text-xs sm:text-sm shadow-md transition-all">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span>Descargar Lista CSV</span>
         </a>
         <a href="/cotizacion.html" class="inline-flex items-center gap-2 bg-[#0B1220] hover:bg-slate-800 text-amber-300 font-extrabold px-6 py-3.5 rounded-full text-xs sm:text-sm shadow-md transition-all">
-          <i data-lucide="file-text" class="w-4 h-4"></i> Cotizador B2B Formal (IVA)
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          <span>Cotizador B2B Formal (IVA)</span>
         </a>
       </div>
 
@@ -265,12 +279,12 @@
         <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
           <p class="font-display font-extrabold text-3xl text-sky-700">2022</p>
           <p class="text-sm font-bold text-slate-900 mt-1">Inicio en Recoleta</p>
-          <p class="text-xs text-slate-500 mt-1">Abastecimiento directo sin intermediarios.</p>
+          <p class="text-xs text-slate-600 mt-1">Abastecimiento directo sin intermediarios.</p>
         </div>
         <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
-          <p class="font-display font-extrabold text-3xl text-amber-600">727+</p>
+          <p class="font-display font-extrabold text-3xl text-amber-700">727+</p>
           <p class="text-sm font-bold text-slate-900 mt-1">SKUs Activos</p>
-          <p class="text-xs text-slate-500 mt-1">Precios Detalle y Mayorista verificados.</p>
+          <p class="text-xs text-slate-600 mt-1">Precios Detalle y Mayorista verificados.</p>
         </div>
         <div class="col-span-2 rounded-2xl bg-[#0B1220] text-white p-5 flex items-center justify-between gap-4">
           <div>
@@ -314,7 +328,7 @@
   <div id="siteFooter"></div>
   <div id="mobileBottomNav"></div>
 
-  <script src="/js/store-core.js"></script>
-  <script src="/app.js"></script>
+  <script defer src="/js/store-core.js?v=202702"></script>
+  <script defer src="/app.js?v=202702"></script>
 </body>
 </html>

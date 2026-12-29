@@ -299,6 +299,51 @@ export async function handleApiRequest(req: Request, pathOverride?: string): Pro
         },
       });
     }
+    if (pathname === "/api/auth/me" && method === "GET") {
+      return jsonRes({
+        user: null,
+        favoriteIds: [],
+        mode: "static-catalog",
+      });
+    }
+    if (pathname === "/api/cart" && method === "GET") {
+      return jsonRes({
+        cart: {
+          id: "guest-static",
+          couponCode: "",
+          items: [],
+          summary: {
+            totalUnits: 0,
+            totalDistinctItems: 0,
+            retailSubtotal: 0,
+            subtotal: 0,
+            totalBeforeShipping: 0,
+            wholesaleSavings: 0,
+            couponDiscount: 0,
+            total: 0,
+            lines: [],
+            wholesaleUnlockedByCart: false,
+            cartThreshold: snap.config?.wholesaleMinOrderClp || 60000,
+            amountToCartWholesale: snap.config?.wholesaleMinOrderClp || 60000,
+          },
+        },
+        summary: {
+          totalUnits: 0,
+          totalDistinctItems: 0,
+          retailSubtotal: 0,
+          subtotal: 0,
+          totalBeforeShipping: 0,
+          wholesaleSavings: 0,
+          couponDiscount: 0,
+          total: 0,
+          lines: [],
+          wholesaleUnlockedByCart: false,
+          cartThreshold: snap.config?.wholesaleMinOrderClp || 60000,
+          amountToCartWholesale: snap.config?.wholesaleMinOrderClp || 60000,
+        },
+        mode: "static-catalog",
+      });
+    }
     return jsonRes({ error: "Para usar carrito persistente, cuentas y checkout en Netlify, configura DATABASE_URL (PostgreSQL) en las variables de entorno del proyecto." }, 503);
   }
 

@@ -1,8 +1,14 @@
 import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
+import zlib from "node:zlib";
+import { promisify } from "node:util";
 import { handleApiRequest } from "./lib/api-router";
 import paymentsHandler from "./netlify/functions/payments.mts";
+
+const gzipAsync = promisify(zlib.gzip);
+const brotliAsync = promisify(zlib.brotliCompress);
+const COMPRESSIBLE_EXT = new Set([".html", ".css", ".js", ".mjs", ".json", ".svg", ".xml", ".txt", ".csv"]);
 
 // Load .env locally if variables are not already present
 async function loadEnv() {
@@ -77,6 +83,7 @@ const ALLOWED_STATIC_PREFIXES = [
   "/js/",
   "/assets/",
   "/data/catalogo.json",
+  "/favicon.svg",
   "/sitemap.xml",
   "/robots.txt",
 ];
@@ -112,20 +119,40 @@ async function toWebRequest(req) {
   });
 }
 
-async function sendWebResponse(res, webRes) {
+async function sendCompressedBody(req, res, statusCode, headersObj, buf, ext) {
+  const acceptEnc = String(req.headers["accept-encoding"] || "");
+  const canCompress = buf.length >= 1024 && COMPRESSIBLE_EXT.has(ext);
+  if (canCompress && acceptEnc.includes("br")) {
+    const out = await brotliAsync(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } });
+    res.writeHead(statusCode, { ...headersObj, "Content-Encoding": "br", Vary: "Accept-Encoding", "Content-Length": out.length });
+    res.end(out);
+    return;
+  }
+  if (canCompress && acceptEnc.includes("gzip")) {
+    const out = await gzipAsync(buf, { level: 6 });
+    res.writeHead(statusCode, { ...headersObj, "Content-Encoding": "gzip", Vary: "Accept-Encoding", "Content-Length": out.length });
+    res.end(out);
+    return;
+  }
+  res.writeHead(statusCode, { ...headersObj, "Content-Length": buf.length });
+  res.end(buf);
+}
+
+async function sendWebResponse(req, res, webRes) {
   const headersObj = {};
   const setCookies = typeof webRes.headers.getSetCookie === "function"
     ? webRes.headers.getSetCookie()
     : [];
   webRes.headers.forEach((val, key) => {
-    if (key.toLowerCase() !== "set-cookie") headersObj[key] = val;
+    if (key.toLowerCase() !== "set-cookie" && key.toLowerCase() !== "content-length") headersObj[key] = val;
   });
   if (setCookies.length > 0) {
     headersObj["set-cookie"] = setCookies;
   }
-  res.writeHead(webRes.status, headersObj);
   const buf = Buffer.from(await webRes.arrayBuffer());
-  res.end(buf);
+  const ct = String(headersObj["content-type"] || "");
+  const pseudoExt = ct.includes("json") ? ".json" : ct.includes("csv") ? ".csv" : "";
+  await sendCompressedBody(req, res, webRes.status, headersObj, buf, pseudoExt);
 }
 
 await loadEnv();
@@ -161,7 +188,7 @@ const server = http.createServer(async (req, res) => {
     if (pathname.startsWith("/.netlify/functions/payments") || pathname.startsWith("/api/payments/gateway")) {
       const webReq = await toWebRequest(req);
       const webRes = await paymentsHandler(webReq);
-      await sendWebResponse(res, webRes);
+      await sendWebResponse(req, res, webRes);
       return;
     }
 
@@ -169,12 +196,12 @@ const server = http.createServer(async (req, res) => {
     if (pathname.startsWith("/api/") || pathname.startsWith("/.netlify/functions/api")) {
       const webReq = await toWebRequest(req);
       const webRes = await handleApiRequest(webReq);
-      await sendWebResponse(res, webRes);
+      await sendWebResponse(req, res, webRes);
       return;
     }
 
     // 4. Static HTML & Assets
-    const mappedPath = CLEAN_HTML_ROUTES.get(pathname) || pathname;
+    const mappedPath = pathname === "/favicon.ico" ? "/favicon.svg" : (CLEAN_HTML_ROUTES.get(pathname) || pathname);
     if (!isPublicStaticPath(mappedPath)) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
       res.end("Recurso no encontrado.");
@@ -210,16 +237,25 @@ const server = http.createServer(async (req, res) => {
     }
 
     const content = await fs.readFile(diskPath);
-    res.writeHead(200, {
+    const hasVersion = reqUrl.searchParams.has("v");
+    const isMediaAsset = mappedPath.startsWith("/assets/") || mappedPath === "/favicon.svg";
+    const cacheControl = isMediaAsset || (hasVersion && (ext === ".css" || ext === ".js"))
+      ? "public, max-age=31536000, immutable"
+      : ext === ".css" || ext === ".js"
+        ? "public, max-age=604800, stale-while-revalidate=86400"
+        : mappedPath === "/data/catalogo.json"
+          ? "public, max-age=300, stale-while-revalidate=3600"
+          : "no-cache";
+    const staticHeaders = {
       "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
       "Accept-Ranges": "bytes",
-      "Cache-Control": mappedPath.startsWith("/assets/") ? "public, max-age=86400" : "no-cache",
+      "Cache-Control": cacheControl,
       "X-Frame-Options": "SAMEORIGIN",
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
       ...(mappedPath === "/admin.html" ? { "X-Robots-Tag": "noindex, nofollow" } : {}),
-    });
-    res.end(content);
+    };
+    await sendCompressedBody(req, res, 200, staticHeaders, content, ext);
   } catch (err) {
     if (err && err.code === "ENOENT") {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });

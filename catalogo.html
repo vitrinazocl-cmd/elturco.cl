@@ -7,9 +7,12 @@
   <title>Catálogo Mayorista y Detalle | Distribuidora El Turco</title>
   <meta name="description" content="Catálogo completo de Distribuidora El Turco: limpieza, detergentes, papelería, perfumería, bebé e higiene al detalle y por mayor." />
   <link rel="canonical" href="https://elturco.cl/catalogo.html" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" /></noscript>
+  <link rel="stylesheet" href="/styles.css?v=202702" />
 </head>
 <body data-page="catalogo" class="min-h-screen flex flex-col">
   <div id="siteHeader"></div>
@@ -35,29 +38,29 @@
         </div>
 
         <div>
-          <label class="text-xs font-bold text-slate-700">Buscar producto o SKU</label>
+          <label for="filterSearch" class="text-xs font-bold text-slate-700">Buscar producto o SKU</label>
           <input id="filterSearch" type="search" placeholder="Nombre, SKU, marca..." class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-sky-500" />
         </div>
 
         <div>
-          <label class="text-xs font-bold text-slate-700">Categoría</label>
+          <label for="filterCategory" class="text-xs font-bold text-slate-700">Categoría</label>
           <select id="filterCategory" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium outline-none">
             <option value="all">Todas las categorías</option>
           </select>
         </div>
 
         <div>
-          <label class="text-xs font-bold text-slate-700">Marca</label>
+          <label for="filterBrand" class="text-xs font-bold text-slate-700">Marca</label>
           <select id="filterBrand" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium outline-none">
             <option value="all">Todas las marcas</option>
           </select>
         </div>
 
         <div>
-          <label class="text-xs font-bold text-slate-700">Rango Precio Mayorista (CLP)</label>
+          <label for="filterMinPrice" class="text-xs font-bold text-slate-700">Rango Precio Mayorista (CLP)</label>
           <div class="grid grid-cols-2 gap-2 mt-1">
-            <input id="filterMinPrice" type="number" min="0" placeholder="Mín $" class="px-2.5 py-2 rounded-xl border border-slate-200 text-xs outline-none" />
-            <input id="filterMaxPrice" type="number" min="0" placeholder="Máx $" class="px-2.5 py-2 rounded-xl border border-slate-200 text-xs outline-none" />
+            <input id="filterMinPrice" aria-label="Precio mínimo CLP" type="number" min="0" placeholder="Mín $" class="px-2.5 py-2 rounded-xl border border-slate-200 text-xs outline-none" />
+            <input id="filterMaxPrice" aria-label="Precio máximo CLP" type="number" min="0" placeholder="Máx $" class="px-2.5 py-2 rounded-xl border border-slate-200 text-xs outline-none" />
           </div>
         </div>
 
@@ -81,7 +84,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <span id="catalogCountLabel" class="text-xs sm:text-sm font-semibold text-slate-600 tabular-nums">Cargando catálogo...</span>
           <div class="flex items-center gap-2.5">
-            <select id="filterSort" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none">
+            <select id="filterSort" aria-label="Ordenar catálogo" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none">
               <option value="featured">Orden: Destacados</option>
               <option value="price_asc">Precio: Menor a Mayor</option>
               <option value="price_desc">Precio: Mayor a Menor</option>
@@ -111,7 +114,7 @@
   <div id="siteFooter"></div>
   <div id="mobileBottomNav"></div>
 
-  <script src="/js/store-core.js"></script>
-  <script src="/app.js"></script>
+  <script defer src="/js/store-core.js?v=202702"></script>
+  <script defer src="/app.js?v=202702"></script>
 </body>
 </html>
