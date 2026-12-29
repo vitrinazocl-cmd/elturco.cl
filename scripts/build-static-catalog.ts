@@ -64,6 +64,7 @@ async function main() {
         id: b.id,
         name: b.name,
         slug: b.slug,
+        logoUrl: b.logoUrl || "",
         isFeatured: b.isFeatured,
         count: b._count.products,
       })),

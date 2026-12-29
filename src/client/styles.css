@@ -83,7 +83,9 @@
   }
 }
 #homeBrandsMarquee {
-  min-height: 46px;
+  min-height: 76px;
+  gap: 0.875rem;
+  animation-duration: 72s;
 }
 #heroStarProduct {
   min-height: 92px;

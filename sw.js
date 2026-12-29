@@ -1,8 +1,8 @@
-const CACHE_NAME = "elturco-ultra-hd-v202703";
+const CACHE_NAME = "elturco-ultra-hd-v202704";
 const STATIC_ASSETS = [
-  "/styles.css?v=202703",
-  "/js/store-core.js?v=202703",
-  "/app.js?v=202703",
+  "/styles.css?v=202704",
+  "/js/store-core.js?v=202704",
+  "/app.js?v=202704",
   "/favicon.svg",
   "/assets/banners/turco-omo-diluir.webp",
   "/assets/banners/turco-omo-diluir-540w.webp",
@@ -51,6 +51,7 @@ self.addEventListener("fetch", (event) => {
   // Immutable static assets & WebP product/banner media -> Cache-First for instant slow-3G/4G repeat loads
   const isImmutableMedia =
     url.pathname.startsWith("/assets/thumbs/") ||
+    url.pathname.startsWith("/assets/brands/") ||
     url.pathname.startsWith("/assets/banners/") ||
     url.pathname === "/favicon.svg" ||
     ((url.pathname.endsWith(".css") || url.pathname.endsWith(".js")) && url.search.includes("v="));

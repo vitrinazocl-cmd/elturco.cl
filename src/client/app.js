@@ -487,20 +487,25 @@
       });
     });
 
-    // Marcas Marquee (duplicado para desplazamiento continuo sin cortes)
+    // Marcas Marquee con logotipos reales (duplicado para desplazamiento continuo sin cortes)
     const marqueeEl = document.getElementById("homeBrandsMarquee");
-    const brands = (data.allBrands || data.featuredBrands || data.brands || []).slice(0, 18);
+    const rawBrands = data.allBrands || data.featuredBrands || data.brands || [];
+    const brandsWithLogos = [...rawBrands]
+      .filter((b) => b.logoUrl)
+      .sort((a, b) => (b._count?.products ?? b.count ?? 0) - (a._count?.products ?? a.count ?? 0));
+    const brands = (brandsWithLogos.length > 0 ? brandsWithLogos : rawBrands.slice(0, 24));
     if (marqueeEl && brands.length > 0) {
       const renderBrandPills = () =>
         brands
-          .map(
-            (b) => `
-            <button type="button" data-brand-filter="${ET.escapeHtml(b.slug)}" class="inline-flex items-center gap-2 bg-white text-slate-950 hover:bg-amber-400 px-5 py-2.5 rounded-xl font-display font-extrabold text-xs sm:text-sm uppercase tracking-wide shadow-sm transition-colors cursor-pointer shrink-0">
-              <span>${ET.escapeHtml(b.name)}</span>
-              <span class="text-[10px] font-bold text-slate-600">(${b._count?.products ?? b.count ?? 0})</span>
-            </button>
-          `
-          )
+          .map((b) => {
+            const count = b._count?.products ?? b.count ?? 0;
+            const isDarkTile = b.slug === "igenix";
+            const label = `${b.name} — Ver ${count} productos`;
+            if (b.logoUrl) {
+              return `<button type="button" data-brand-filter="${ET.escapeHtml(b.slug)}" title="${ET.escapeHtml(label)}" aria-label="${ET.escapeHtml(label)}" class="inline-flex items-center justify-center w-[132px] sm:w-[154px] h-[64px] sm:h-[72px] px-3 py-2 rounded-2xl border ${isDarkTile ? "bg-[#11223b] border-sky-400/35 hover:border-amber-400" : "bg-white border-slate-200 hover:border-amber-400"} shadow-sm hover:shadow-md transition-all cursor-pointer shrink-0 group"><img src="${ET.escapeHtml(b.logoUrl)}" alt="${ET.escapeHtml(b.name)}" width="120" height="46" loading="lazy" decoding="async" class="max-h-[42px] sm:max-h-[48px] max-w-[112px] sm:max-w-[128px] w-auto h-auto object-contain transition-transform duration-200 group-hover:scale-105" /></button>`;
+            }
+            return `<button type="button" data-brand-filter="${ET.escapeHtml(b.slug)}" class="inline-flex items-center gap-2 bg-white text-slate-950 hover:bg-amber-400 px-5 py-2.5 rounded-xl font-display font-extrabold text-xs sm:text-sm uppercase tracking-wide shadow-sm transition-colors cursor-pointer shrink-0"><span>${ET.escapeHtml(b.name)}</span><span class="text-[10px] font-bold text-slate-600">(${count})</span></button>`;
+          })
           .join("");
       marqueeEl.innerHTML = renderBrandPills() + renderBrandPills();
       marqueeEl.querySelectorAll("[data-brand-filter]").forEach((btn) => {
@@ -639,15 +644,15 @@
     }
 
     const bundleMap = {
-      producto: "/js/pages/storefront.js?v=202703",
-      comparar: "/js/pages/storefront.js?v=202703",
-      checkout: "/js/pages/trade.js?v=202703",
-      b2b: "/js/pages/trade.js?v=202703",
-      cotizacion: "/js/pages/trade.js?v=202703",
-      cliente: "/js/pages/trade.js?v=202703",
-      seguimiento: "/js/pages/trade.js?v=202703",
-      contacto: "/js/pages/trade.js?v=202703",
-      admin: "/js/pages/admin.js?v=202703",
+      producto: "/js/pages/storefront.js?v=202704",
+      comparar: "/js/pages/storefront.js?v=202704",
+      checkout: "/js/pages/trade.js?v=202704",
+      b2b: "/js/pages/trade.js?v=202704",
+      cotizacion: "/js/pages/trade.js?v=202704",
+      cliente: "/js/pages/trade.js?v=202704",
+      seguimiento: "/js/pages/trade.js?v=202704",
+      contacto: "/js/pages/trade.js?v=202704",
+      admin: "/js/pages/admin.js?v=202704",
     };
 
     const bundle = bundleMap[page];
