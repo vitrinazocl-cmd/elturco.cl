@@ -2,8 +2,8 @@
 ## «EL TURCO: TODO LO QUE NECESITAS, EN UN SOLO LUGAR.»
 
 > **Estado de producción y honestidad de entrega (Regla #9):**  
-> Ninguna plataforma de generación audiovisual activa tiene credenciales con saldo en este entorno ahora mismo (`GEMINI_API_KEY` con Paid Tier no está configurada en [`.env`](file:///c:/Users/pc/Desktop/elturco.cl/.env), y la cuenta Kling AI vinculada `508270902` registra `0.0` créditos disponibles en plan `NORMAL`). **No se ha simulado ningún video ni se ha montado una presentación de fotos como comercial terminado.**  
-> Todos los **activos reales**, los **monitos 3D oficiales de El Turco**, las **capturas reales del sitio web**, el **guion plano a plano**, los **subtítulos sincronizados** y el **pipeline automatizado 4K (`ffmpeg` + `@google/genai`)** quedan 100% preparados en este proyecto para renderizar las 3 versiones finales apenas actives una API key o recargues créditos.
+> Tu clave actual `GEMINI_API_KEY` en [`.env`](file:///c:/Users/pc/Desktop/elturco.cl/.env) está autenticada (`models.list()` OK), y ya generó las **6 locuciones reales en español de Chile** (`data/raw/video-staging/vo_escena1..6.wav` vía `gemini-3.8-flash-tts`), pero el proyecto en Google AI Studio sigue en **Free Tier**, donde la API devuelve `429 Rate limit exceeded (limit: 0 requests per day on Free Tier)` tanto para **`gemini-omni-1.2-flash`** (vídeo 4K/1080p) como para **`lyria-4` / `lyria-3.5` / `lyria-3-clip`** (banda sonora). En paralelo, tu cuenta de Kling AI (`508270902`, plan `NORMAL`) registra `0.0` créditos disponibles. **No se ha simulado ningún vídeo ni se ha montado una presentación de fotos como comercial terminado.**  
+> Todos los **activos reales**, las **6 locuciones reales ya cacheadas**, los **monitos 3D oficiales**, las **capturas reales del sitio web**, el **guion plano a plano**, los **subtítulos + placas gráficas `.ass`/`.srt` sincronizados** y el **pipeline reanudable 4K (`ffmpeg` + `@google/genai`)** quedan 100% listos para renderizar las 3 versiones apenas vincules facturación (**Tier 1 / Billing**) en Google AI Studio (`https://aistudio.google.com/rate-limit`).
 
 ---
 
@@ -38,12 +38,12 @@
 
 | Escena | Tiempo | Referencias reales ancladas | Texto animado en pantalla | Locución oficial (Español de Chile) | Dirección visual y cámara |
 | :--- | :---: | :--- | :--- | :--- | :--- |
-| **1. Impacto Inicial** | `0–4 s` | `turco-mascot-omo.jpg` + `T050028` + `T020111` + `252651` | **`TODO LO QUE NECESITAS...`** | *"Todo lo que necesitas..."* | Fondo oscuro de estudio (`#000000`); haz volumétrico cyan `#1BB0CE` y dorado `#FFA700` revela envases reales suspendidos en cámara lenta y al personaje 3D de El Turco en órbita anamórfica. Impacto subgrabe cristalino inicial. |
-| **2. Explosión de Variedad** | `4–9 s` | `turco-mascot-confort.jpg` + 6 SKUs reales (Detergentes, Limpieza, Perfumería, Higiene, Hogar, Negocios) | **`VARIEDAD PARA TU HOGAR Y TU NEGOCIO`** | *"Encuentra variedad para tu hogar y tu negocio."* | Transición 3D rítmica al pulso musical agrupando por categorías con cortes precisos de estudio sin deformar etiquetas; plano dinámico con el monito de El Turco rodeado de variedad real. |
-| **3. El Poder de Comprar Online** | `9–15 s` | `escena3-ui-home-desktop.png`, `escena3-ui-catalogo.png`, `escena3-ui-carrito-mobile.png` | **`COMPRA ONLINE`** | *"Compra online, de forma fácil y cómoda."* | Smartphone 3D flotando en entorno `#0B1220` con reflejos reales. Dolly-in hacia la pantalla mostrando la web auténtica (`elturco.cl`: categorías, precios, selección de 6 unidades y carrito activo con ahorro real). |
-| **4. Compras Mayoristas** | `15–20 s` | `turco-mascot-omo.jpg` + `252616`, `T040020`, `252617`, `T050030` | **`PRECIOS MAYORISTAS DESDE 6 UNIDADES`**<br/>*(secundario: `Del mismo producto`)* | *"Y aprovecha nuestros precios mayoristas desde seis unidades del mismo producto."* | Travelling horizontal frente a estanterías de exhibición y packs organizados de a 6 unidades; el monito de El Turco sosteniendo envases OMO con contador visual por volumen de 1 a 6 unidades. |
-| **5. Confianza y Distribución** | `20–25 s` | Representación conceptual (sin atribuir personal ni instalaciones reales ajenas) | **`TU COMPRA, MÁS SIMPLE`** | *"Para que comprar lo que necesitas sea más simple."* | Escenario logístico moderno y luminoso (cajas ordenadas listas para despacho, cinta de preparación limpia, entrega cordial en mostrador comercial o domicilio). |
-| **6. Gran Final** | `25–30 s` | `elturco-logo-original.png` + `turco-mascot-omo.jpg` + `turco-mascot-confort.jpg` + `escena3-ui-home-desktop.png` | **`EL TURCO`**<br/>**`TODO LO QUE NECESITAS, EN UN SOLO LUGAR.`**<br/>**`WWW.ELTURCO.CL`** + botón **`COMPRA AHORA`** | *"El Turco. Todo lo que necesitas, en un solo lugar. Entra a elturco.cl."* | Estudio premium `#000000 → #0B1220`: productos alrededor del smartphone y los monitos de El Turco; destello luminoso recorre el logotipo oficial en 3D + placa vectorial nítida `WWW.ELTURCO.CL` + botón animado `COMPRA AHORA` y sello sonoro final. |
+| **1. Impacto Inicial** | `0–3 s` | `turco-mascot-omo.jpg` + `T050028` + `T020111` + `252651` | **`TODO LO QUE NECESITAS...`** | *"Todo lo que necesitas..."* *(1,27 s)* | Fondo oscuro de estudio (`#000000`); haz volumétrico cyan `#1BB0CE` y dorado `#FFA700` revela envases reales suspendidos en cámara lenta y al personaje 3D de El Turco en órbita anamórfica. Impacto subgrabe cristalino inicial. |
+| **2. Explosión de Variedad** | `3–8 s` | `turco-mascot-confort.jpg` + 5 SKUs reales (Detergentes, Limpieza, Perfumería, Higiene, Hogar, Negocios) | **`VARIEDAD PARA TU HOGAR Y TU NEGOCIO`** | *"Encuentra variedad para tu hogar y tu negocio."* *(2,96 s)* | Transición 3D rítmica al pulso musical agrupando por categorías con cortes precisos de estudio sin deformar etiquetas; plano dinámico con el monito de El Turco rodeado de variedad real. |
+| **3. El Poder de Comprar Online** | `8–13 s` | `escena3-ui-home-desktop.png`, `escena3-ui-catalogo.png`, `escena3-ui-carrito-mobile.png` | **`COMPRA ONLINE`** | *"Compra online, de forma fácil y cómoda."* *(3,26 s)* | Smartphone 3D flotando en entorno `#0B1220` con reflejos reales. Dolly-in hacia la pantalla mostrando la web auténtica (`elturco.cl`: categorías, precios, selección de 6 unidades y carrito activo con ahorro real). |
+| **4. Compras Mayoristas** | `13–18 s` | `turco-mascot-omo.jpg` + `252616`, `T040020`, `252617`, `T050030` | **`PRECIOS MAYORISTAS DESDE 6 UNIDADES`**<br/>*(secundario: `Del mismo producto`)* | *"Y aprovecha nuestros precios mayoristas desde seis unidades del mismo producto."* *(4,47 s)* | Travelling horizontal frente a estanterías de exhibición y packs organizados de a 6 unidades; el monito de El Turco sosteniendo envases OMO con contador visual por volumen de 1 a 6 unidades. |
+| **5. Confianza y Distribución** | `18–23 s` | Representación conceptual (sin atribuir personal ni instalaciones reales ajenas) | **`TU COMPRA, MÁS SIMPLE`** | *"Para que comprar lo que necesitas sea más simple."* *(2,80 s)* | Escenario logístico moderno y luminoso (cajas ordenadas listas para despacho, cinta de preparación limpia, entrega cordial en mostrador comercial o domicilio). |
+| **6. Gran Final** | `23–30 s` | `elturco-logo-original.png` + `turco-mascot-omo.jpg` + `turco-mascot-confort.jpg` + `escena3-ui-home-desktop.png` | **`EL TURCO · ASEO · LIMPIEZA · PERFUMERÍA`**<br/>**`TODO LO QUE NECESITAS, EN UN SOLO LUGAR.`**<br/>**`WWW.ELTURCO.CL · ► COMPRA AHORA`** | *"El Turco. Todo lo que necesitas, en un solo lugar. Entra a elturco.cl."* *(6,62 s)* | Estudio premium `#000000 → #0B1220`: productos alrededor del smartphone y los monitos de El Turco; destello luminoso recorre el logotipo oficial en 3D + placa vectorial nítida `WWW.ELTURCO.CL · ► COMPRA AHORA` y sello sonoro final sin cortes de locución. |
 
 ---
 
@@ -57,22 +57,21 @@
 - **Las 3 versiones generadas automáticamente por [produce-commercial.ts](file:///c:/Users/pc/Desktop/elturco.cl/scripts/produce-commercial.ts):**
   1. **Versión A — Redes Sociales (`assets/video/el-turco-2027-redes-9x16.mp4`):** `1080 × 1920` (`9:16`), `30 s`, `30 FPS`, subtítulos integrados.
   2. **Versión B — Publicidad Digital (`assets/video/el-turco-comercial-4k.mp4` + versión web `assets/video/el-turco-comercial-hero.mp4`):** `3840 × 2160` (`16:9` 4K, `30 s`, `30 FPS`) y copia optimizada para **Slide #1 automático** en [index.html](file:///c:/Users/pc/Desktop/elturco.cl/index.html).
-  3. **Versión C — Anuncio Corto (`assets/video/el-turco-2027-corto-15s-9x16.mp4`):** `1080 × 1920` (`9:16`), `15 s` (`0–4s` Impacto + `4–8s` Variedad/Mayorista + `8–15s` Online + Cierre `WWW.ELTURCO.CL`), `30 FPS`.
+  3. **Versión C — Anuncio Corto (`assets/video/el-turco-2027-corto-15s-9x16.mp4`):** `1080 × 1920` (`9:16`), `15 s` (`0–3 s` Impacto + `3–8 s` Online + `8–15 s` Cierre `WWW.ELTURCO.CL`), `30 FPS`.
 
 ---
 
 ## 4. Cómo completar el renderizado final en 1 paso
 
-### Opción 1 — Producción 100% automatizada (Gemini API + ffmpeg)
-1. Agrega una clave de Google AI Studio con **Paid Tier / Billing activo** en [`.env`](file:///c:/Users/pc/Desktop/elturco.cl/.env):
-   ```env
-   GEMINI_API_KEY="tu_clave_aqui"
-   ```
-2. Ejecuta:
+### Opción 1 — Activar Paid Tier 1 en tu proyecto actual de Google AI Studio (1 paso)
+Tu clave actual en [`.env`](file:///c:/Users/pc/Desktop/elturco.cl/.env) ya está verificada y las 6 locuciones WAV ya quedaron guardadas en `data/raw/video-staging/`. Para desbloquear `gemini-omni-1.2-flash` (`8 RPM / 40 RPD` en Tier 1) y `lyria-4`/`lyria-3.5`:
+1. Ingresa a **Google AI Studio → Rate limits / API Keys**: `https://aistudio.google.com/rate-limit` (o **Google Cloud Console → Billing**) con la cuenta donde creaste esa clave.
+2. Vincula una cuenta de facturación (**Set up Billing / Paid Tier 1**) al proyecto de Google Cloud asociado a tu `GEMINI_API_KEY` (no necesitas generar otra clave si mantienes el mismo proyecto; la API cambia automáticamente de *Free* a *Tier 1*).
+3. Avísame *"Listo el billing"* o ejecuta:
    ```powershell
    npm run video:produce
    ```
-   Esto genera música original, locución en español de Chile, clips por escena con los monitos reales + productos + capturas de pantalla, quema subtítulos en zona segura, compone la placa final con [elturco-logo-original.png](file:///c:/Users/pc/Desktop/elturco.cl/assets/brand/elturco-logo-original.png), exporta las **Versiones A, B y C**, y activa automáticamente `assets/video/el-turco-comercial-hero.mp4` como **Slide #1** en [index.html](file:///c:/Users/pc/Desktop/elturco.cl/index.html).
+   El script reutilizará automáticamente las 6 locuciones WAV ya generadas, creará la música + los 12 clips (`16:9` 4K y `9:16` 1080p), ensamblará las **Versiones A, B y C**, activará `assets/video/el-turco-comercial-hero.mp4` como **Slide #1** en [index.html](file:///c:/Users/pc/Desktop/elturco.cl/index.html) y luego actualizaremos `data/catalogo.json` para producción.
 
 ### Opción 2 — Kling AI (`userId: 508270902`)
 Actualmente tu cuenta registra **`0.0` créditos disponibles** (`NORMAL`, limitado a `720p` sin membresía para `4K`). Si recargas saldo en Kling AI y me avisas, subimos los mismos activos de `assets/brand/mascot/`, `assets/products/` y `assets/video/refs/` como referencias de personaje/cuadro inicial en `kling-video-v4_0` / `kling-video-v3_0_omni` y montamos los 3 MP4 finales a `30 FPS` con `ffmpeg`.
