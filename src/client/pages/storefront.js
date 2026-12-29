@@ -98,7 +98,7 @@
                   <button type="button" data-pdp-preset="${minQty}" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300 cursor-pointer">${minQty} un. (Mayorista)</button>
                   <button type="button" data-pdp-preset="12" class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200 cursor-pointer">12 un.</button>
                 </div>
-                <button type="button" id="pdpAddBtn" class="w-full sm:w-auto bg-[#0B1220] hover:bg-sky-700 text-white font-extrabold px-8 py-4 rounded-xl text-sm cursor-pointer transition-colors">
+                <button type="button" id="pdpAddBtn" class="btn-turco-buy w-full sm:w-auto text-white font-extrabold px-8 py-4 rounded-xl text-sm cursor-pointer">
                   Agregar al Carrito · ${ET.formatCLP(p.retailPrice)}
                 </button>
               </div>

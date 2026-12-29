@@ -182,12 +182,73 @@ export async function queryCatalogProducts(params: CatalogQueryParams) {
   }
 
   return {
-    items: finalItems,
+    items: finalItems.map(toProductCardSummary),
     totalCount: finalTotal,
     page,
     pageSize,
     totalPages: Math.max(1, Math.ceil(finalTotal / pageSize)),
     usedFuzzyFallback,
+  };
+}
+
+export interface ProductCardSource {
+  id: string;
+  sku: string;
+  slug: string;
+  name: string;
+  presentation: string;
+  unitMeasure?: string | null;
+  unitAmount?: number | null;
+  shortDescription?: string | null;
+  retailPrice: number;
+  wholesalePrice: number;
+  wholesaleMinQty: number;
+  salePrice?: number | null;
+  saleActive?: boolean;
+  stockQty: number;
+  isInStock: boolean;
+  isFeatured?: boolean;
+  isNewArrival?: boolean;
+  isBestSeller?: boolean;
+  primaryImageUrl?: string | null;
+  brand?: { name: string; slug: string } | null;
+  categories?: Array<{ category: { name: string; slug: string; promoDiscountPct?: number } }>;
+  priceTiers?: Array<{ minQty: number; unitPrice: number }>;
+}
+
+export function toProductCardSummary(p: ProductCardSource) {
+  return {
+    id: p.id,
+    sku: p.sku,
+    slug: p.slug,
+    name: p.name,
+    presentation: p.presentation,
+    unitMeasure: p.unitMeasure ?? undefined,
+    unitAmount: p.unitAmount ?? undefined,
+    shortDescription: p.shortDescription ?? undefined,
+    retailPrice: p.retailPrice,
+    wholesalePrice: p.wholesalePrice,
+    wholesaleMinQty: p.wholesaleMinQty,
+    salePrice: p.salePrice ?? undefined,
+    saleActive: Boolean(p.saleActive),
+    stockQty: p.stockQty,
+    isInStock: p.isInStock,
+    isFeatured: Boolean(p.isFeatured),
+    isNewArrival: Boolean(p.isNewArrival),
+    isBestSeller: Boolean(p.isBestSeller),
+    primaryImageUrl: p.primaryImageUrl ?? undefined,
+    brand: p.brand ? { name: p.brand.name, slug: p.brand.slug } : null,
+    categories: (p.categories || []).map((c) => ({
+      category: {
+        name: c.category.name,
+        slug: c.category.slug,
+        promoDiscountPct: c.category.promoDiscountPct ?? 0,
+      },
+    })),
+    priceTiers: (p.priceTiers || []).map((t) => ({
+      minQty: t.minQty,
+      unitPrice: t.unitPrice,
+    })),
   };
 }
 
@@ -313,10 +374,10 @@ export async function getHomeStorefrontData() {
     allCategories: facets.categories,
     featuredBrands: facets.brands.filter((b) => b.isFeatured).slice(0, 12),
     allBrands: facets.brands,
-    featured,
-    newArrivals,
-    bestSellers,
-    wholesaleDeals,
+    featured: featured.map(toProductCardSummary),
+    newArrivals: newArrivals.map(toProductCardSummary),
+    bestSellers: bestSellers.map(toProductCardSummary),
+    wholesaleDeals: wholesaleDeals.map(toProductCardSummary),
     promotions,
   };
 }

@@ -13,7 +13,36 @@
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/banners/turco-omo-diluir-540w.webp 540w, /assets/banners/turco-omo-diluir.webp 891w" imagesizes="(max-width: 1023px) 95vw, 680px" fetchpriority="high" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" /></noscript>
-  <link rel="stylesheet" href="/styles.css?v=202702" />
+  <link rel="stylesheet" href="/styles.css?v=202703" />
+  <script>
+    (function () {
+      if (typeof fetch !== "function") return;
+      var c = navigator.connection;
+      var low = Boolean(c && (c.saveData || /2g/i.test(c.effectiveType || "")));
+      var ps = low ? "12" : "24";
+      window.__ELTURCO_PAGE_SIZE__ = Number(ps);
+      var sp = new URLSearchParams(location.search);
+      var qp = new URLSearchParams({
+        page: String(Number(sp.get("page") || 1)),
+        pageSize: ps,
+        sort: sp.get("sort") || "featured",
+        withFacets: "1",
+      });
+      if (sp.get("q")) qp.set("q", sp.get("q"));
+      if (sp.get("category") && sp.get("category") !== "all") qp.set("category", sp.get("category"));
+      if (sp.get("brand") && sp.get("brand") !== "all") qp.set("brand", sp.get("brand"));
+      if (sp.get("minPrice")) qp.set("minPrice", sp.get("minPrice"));
+      if (sp.get("maxPrice")) qp.set("maxPrice", sp.get("maxPrice"));
+      if (sp.get("onlyPromos") === "1") qp.set("onlyPromos", "1");
+      if (sp.get("inStock") === "1") qp.set("inStock", "1");
+      window.__ELTURCO_HOME_PRODS_PROMISE__ = fetch("/api/products?" + qp.toString(), { credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+      window.__ELTURCO_HOME_DATA_PROMISE__ = fetch("/api/storefront/home", { credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,7 +91,7 @@
             <p class="text-xs text-slate-200 font-semibold">Nueva Central 4431, Conchalí</p>
             <a href="https://wa.me/56948577913" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-amber-300 hover:underline block">WhatsApp Ventas: +56 9 4857 7913 &rarr;</a>
           </div>
-          <a href="/para-tu-negocio.html" class="block text-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs shadow-lg transition-all">
+          <a href="/para-tu-negocio.html" class="btn-turco-gold block text-center font-extrabold px-4 py-2.5 rounded-xl text-xs">
             Comprar al por mayor
           </a>
         </div>
@@ -98,10 +127,16 @@
           </button>
         </div>
 
-        <a href="#productos" id="sliderCatalogBtn" class="hidden sm:inline-flex items-center gap-1.5 absolute bottom-3 right-3 sm:right-4 z-10 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] uppercase tracking-wider px-4 py-2 rounded-full shadow-lg transition-all">
+        <a href="#productos" id="sliderCatalogBtn" class="btn-turco-gold hidden sm:inline-flex items-center gap-1.5 absolute bottom-3 right-3 sm:right-4 z-10 font-extrabold text-[11px] uppercase tracking-wider px-4 py-2 rounded-full">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>
           <span>CATÁLOGO</span>
         </a>
+      </div>
+
+      <!-- Accesos rápidos en móvil sobre el pliegue para conversión 1-tap -->
+      <div class="lg:hidden grid grid-cols-2 gap-2.5">
+        <a href="#productos" class="btn-turco-buy text-center font-extrabold text-xs py-3 px-3 rounded-xl">Explorar Catálogo</a>
+        <a href="/para-tu-negocio.html" class="btn-turco-gold text-center font-extrabold text-xs py-3 px-3 rounded-xl">Mayorista 6+ un.</a>
       </div>
 
       <!-- Lateral Derecho: Producto Destacado en Vivo + Reglas Mayoristas -->
@@ -196,7 +231,16 @@
       </div>
 
       <div id="homeFuzzyNotice" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs font-semibold text-amber-900"></div>
-      <div id="homeCatalogGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"></div>
+      <div id="homeCatalogGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+        <div class="turco-skeleton-card" aria-hidden="true"></div>
+        <div class="turco-skeleton-card" aria-hidden="true"></div>
+        <div class="turco-skeleton-card" aria-hidden="true"></div>
+        <div class="turco-skeleton-card" aria-hidden="true"></div>
+        <div class="turco-skeleton-card" aria-hidden="true"></div>
+        <div class="turco-skeleton-card" aria-hidden="true"></div>
+        <div class="turco-skeleton-card" aria-hidden="true"></div>
+        <div class="turco-skeleton-card" aria-hidden="true"></div>
+      </div>
 
       <div id="homeCatalogPagination" class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex items-center justify-center gap-4">
         <button id="homeBtnPrevPage" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer">&larr; Anterior</button>
@@ -328,7 +372,7 @@
   <div id="siteFooter"></div>
   <div id="mobileBottomNav"></div>
 
-  <script defer src="/js/store-core.js?v=202702"></script>
-  <script defer src="/app.js?v=202702"></script>
+  <script defer src="/js/store-core.js?v=202703"></script>
+  <script defer src="/app.js?v=202703"></script>
 </body>
 </html>

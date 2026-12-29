@@ -156,7 +156,7 @@
         return (Number(b.isInStock) - Number(a.isInStock)) || (Number(b.isFeatured) - Number(a.isFeatured)) || a.name.localeCompare(b.name, "es");
       });
 
-      const pageSize = 24;
+      const pageSize = window.__ELTURCO_PAGE_SIZE__ || 24;
       const totalCount = list.length;
       const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
       const safePage = Math.min(state.page, totalPages);
@@ -199,9 +199,10 @@
     }
 
     async function fetchAndRender() {
+      const pageSize = window.__ELTURCO_PAGE_SIZE__ || 24;
       const qs = new URLSearchParams({
         page: String(state.page),
-        pageSize: "24",
+        pageSize: String(pageSize),
         sort: state.sort,
         ...(facetsLoaded ? {} : { withFacets: "1" }),
       });
@@ -638,15 +639,15 @@
     }
 
     const bundleMap = {
-      producto: "/js/pages/storefront.js?v=202702",
-      comparar: "/js/pages/storefront.js?v=202702",
-      checkout: "/js/pages/trade.js?v=202702",
-      b2b: "/js/pages/trade.js?v=202702",
-      cotizacion: "/js/pages/trade.js?v=202702",
-      cliente: "/js/pages/trade.js?v=202702",
-      seguimiento: "/js/pages/trade.js?v=202702",
-      contacto: "/js/pages/trade.js?v=202702",
-      admin: "/js/pages/admin.js?v=202702",
+      producto: "/js/pages/storefront.js?v=202703",
+      comparar: "/js/pages/storefront.js?v=202703",
+      checkout: "/js/pages/trade.js?v=202703",
+      b2b: "/js/pages/trade.js?v=202703",
+      cotizacion: "/js/pages/trade.js?v=202703",
+      cliente: "/js/pages/trade.js?v=202703",
+      seguimiento: "/js/pages/trade.js?v=202703",
+      contacto: "/js/pages/trade.js?v=202703",
+      admin: "/js/pages/admin.js?v=202703",
     };
 
     const bundle = bundleMap[page];

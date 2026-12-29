@@ -152,6 +152,7 @@
   }
 
   const BROKEN_PRODUCT_FILES = new Set([
+    "d-ambiental-teddy-gatillo-862-c97f70.jpg",
     "toalla-tersus-4-rollos-diseo-navideo-908-387ee1.jpg",
     "d-genesis-lavaloza-2l-verde-744-c1d3af.jpg",
     "d-genesis-limpia-piso-2l-934-2a98cf.jpg",
@@ -190,7 +191,7 @@
     const mediaHtml = webpSrc
       ? `<picture class="w-full h-full flex items-center justify-center"><source srcset="${escapeHtml(webpSrc)}" type="image/webp" />${imgTag}</picture>`
       : imgTag;
-    return `<div class="relative overflow-hidden bg-white rounded-xl border border-slate-100 flex items-center justify-center ${sizeClass}">
+    return `<div class="product-stage relative overflow-hidden rounded-xl flex items-center justify-center ${sizeClass}">
       ${mediaHtml}
       <div style="display:none" class="w-full h-full flex-col items-center justify-center gap-1 bg-slate-50 text-slate-600 text-[9px] font-bold text-center p-2 leading-tight break-words">
         <span class="text-[10px] text-slate-700">El Turco</span>
@@ -865,7 +866,7 @@
                 <input type="number" min="1" max="999" value="1" data-qty-input aria-label="Cantidad de ${escapeHtml(p.name)}" class="w-10 text-center text-xs font-bold bg-transparent outline-none tabular-nums" />
                 <button type="button" data-qty-inc aria-label="Aumentar cantidad de ${escapeHtml(p.name)}" class="min-w-[28px] min-h-[34px] px-2 py-1.5 font-bold cursor-pointer flex items-center justify-center">+</button>
               </div>
-              <button type="button" data-add-btn class="flex-1 bg-[#0B1220] hover:bg-sky-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl cursor-pointer transition-colors">Agregar</button>
+              <button type="button" data-add-btn class="btn-turco-buy flex-1 text-white text-xs font-extrabold py-2.5 px-3 rounded-xl cursor-pointer">Agregar</button>
             </div>
           ` : `<a href="/producto.html?slug=${encodeURIComponent(p.slug)}" class="block text-center text-xs font-bold py-2 rounded-xl border border-slate-200 text-slate-500">Ver ficha</a>`}
         </div>
@@ -921,7 +922,7 @@
                 <input type="number" min="1" max="999" value="1" data-qty-input aria-label="Cantidad de ${escapeHtml(p.name)}" class="w-10 text-center text-xs font-bold bg-transparent outline-none tabular-nums" />
                 <button type="button" data-qty-inc aria-label="Aumentar cantidad de ${escapeHtml(p.name)}" class="min-w-[28px] min-h-[32px] px-2 py-1.5 sm:py-2 font-bold text-slate-700 cursor-pointer flex items-center justify-center">+</button>
               </div>
-              <button type="button" data-add-btn class="flex-1 bg-[#0B1220] hover:bg-sky-700 text-white text-[11px] sm:text-xs font-bold py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-xl cursor-pointer tabular-nums truncate transition-colors">
+              <button type="button" data-add-btn class="btn-turco-buy flex-1 text-white text-[11px] sm:text-xs font-extrabold py-2.5 px-2.5 sm:px-3 rounded-xl cursor-pointer tabular-nums truncate">
                 Agregar · ${formatCLP(effectiveRetail)}
               </button>
             </div>
@@ -941,6 +942,7 @@
       if (qtyInput) qtyInput.value = String(currentQty);
       if (addBtn) {
         const uPrice = getAppliedUnit(currentQty);
+        addBtn.classList.toggle("is-wholesale", currentQty >= minQty);
         addBtn.textContent = viewMode === "list" ? "Agregar" : `Agregar · ${formatCLP(uPrice * currentQty)}`;
       }
       tierBtns.forEach((b) => {
@@ -959,7 +961,18 @@
     card.querySelector("[data-qty-inc]")?.addEventListener("click", () => syncCardQty(currentQty + 1));
     qtyInput?.addEventListener("change", () => syncCardQty(qtyInput.value));
     tierBtns.forEach((b) => b.addEventListener("click", () => syncCardQty(Number(b.dataset.tierQty))));
-    addBtn?.addEventListener("click", () => addToCart(p.id, currentQty, false));
+    addBtn?.addEventListener("click", async () => {
+      const ok = await addToCart(p.id, currentQty, false);
+      if (ok && addBtn) {
+        addBtn.classList.add("is-added");
+        addBtn.textContent = "✓ ¡En carro!";
+        setTimeout(() => {
+          addBtn.classList.remove("is-added");
+          const uPrice = getAppliedUnit(currentQty);
+          addBtn.textContent = viewMode === "list" ? "Agregar" : `Agregar · ${formatCLP(uPrice * currentQty)}`;
+        }, 950);
+      }
+    });
     card.querySelector("[data-fav-btn]")?.addEventListener("click", () => toggleFavorite(p.id));
     card.querySelector("[data-cmp-btn]")?.addEventListener("click", () =>
       toggleCompare({ id: p.id, slug: p.slug, name: p.name, primaryImageUrl: p.primaryImageUrl })
@@ -969,14 +982,27 @@
   }
 
   async function initShell() {
+    const conn = navigator.connection;
+    const lowBw = Boolean(conn && (conn.saveData || /2g/i.test(conn.effectiveType || "")));
+    if (lowBw) document.documentElement.classList.add("turco-low-bandwidth");
+    if (!window.__ELTURCO_PAGE_SIZE__) window.__ELTURCO_PAGE_SIZE__ = lowBw ? 12 : 24;
+
     renderHeader();
     renderFooterAndMobileNav();
+    if ("serviceWorker" in navigator) {
+      window.addEventListener(
+        "load",
+        () => navigator.serviceWorker.register("/sw.js").catch(() => {}),
+        { once: true }
+      );
+    }
+
     try {
       const sp = new URLSearchParams(window.location.search);
       if (document.body?.dataset?.page === "home" && !window.__ELTURCO_HOME_PRODS_PROMISE__) {
         const qp = new URLSearchParams({
           page: "1",
-          pageSize: "24",
+          pageSize: String(window.__ELTURCO_PAGE_SIZE__ || 24),
           sort: "featured",
           withFacets: "1",
         });
@@ -990,7 +1016,7 @@
 
       const [meData, homeDataApi, cartData] = await Promise.all([
         apiFetch("/api/auth/me").catch(() => ({ user: null, favoriteIds: [] })),
-        apiFetch("/api/storefront/home").catch(() => null),
+        (window.__ELTURCO_HOME_DATA_PROMISE__ || apiFetch("/api/storefront/home")).catch(() => null),
         apiFetch("/api/cart").catch(() => null),
       ]);
       state.user = meData.user || null;

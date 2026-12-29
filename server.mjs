@@ -84,6 +84,7 @@ const ALLOWED_STATIC_PREFIXES = [
   "/assets/",
   "/data/catalogo.json",
   "/favicon.svg",
+  "/sw.js",
   "/sitemap.xml",
   "/robots.txt",
 ];
@@ -239,7 +240,9 @@ const server = http.createServer(async (req, res) => {
     const content = await fs.readFile(diskPath);
     const hasVersion = reqUrl.searchParams.has("v");
     const isMediaAsset = mappedPath.startsWith("/assets/") || mappedPath === "/favicon.svg";
-    const cacheControl = isMediaAsset || (hasVersion && (ext === ".css" || ext === ".js"))
+    const cacheControl = mappedPath === "/sw.js"
+      ? "no-cache"
+      : isMediaAsset || (hasVersion && (ext === ".css" || ext === ".js"))
       ? "public, max-age=31536000, immutable"
       : ext === ".css" || ext === ".js"
         ? "public, max-age=604800, stale-while-revalidate=86400"

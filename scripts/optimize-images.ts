@@ -36,14 +36,42 @@ async function main() {
   const productsDir = path.resolve(process.cwd(), "assets", "products");
   await fs.mkdir(thumbsDir, { recursive: true });
 
-  // 1. Optimize hero banners (desktop WebP + responsive 540w mobile WebP)
+  const forceRegen = process.argv.includes("--force");
+
+  // 1. Optimize hero banners (desktop WebP + responsive 540w mobile WebP with crisp edge acutance)
   const banners = [
     { src: "assets/banners/turco-omo-diluir.jpeg", desktop: "assets/banners/turco-omo-diluir.webp", mobile: "assets/banners/turco-omo-diluir-540w.webp" },
     { src: "assets/banners/turco-confort.jpeg", desktop: "assets/banners/turco-confort.webp", mobile: "assets/banners/turco-confort-540w.webp" },
   ];
   for (const b of banners) {
-    await runFfmpeg(["-y", "-i", b.src, "-c:v", "libwebp", "-q:v", "84", "-compression_level", "6", b.desktop]);
-    await runFfmpeg(["-y", "-i", b.src, "-vf", "scale=540:-2:flags=lanczos", "-c:v", "libwebp", "-q:v", "82", "-compression_level", "6", b.mobile]);
+    await runFfmpeg([
+      "-y",
+      "-i",
+      b.src,
+      "-vf",
+      "unsharp=5:5:0.35:3:3:0.0",
+      "-c:v",
+      "libwebp",
+      "-q:v",
+      "86",
+      "-compression_level",
+      "6",
+      b.desktop,
+    ]);
+    await runFfmpeg([
+      "-y",
+      "-i",
+      b.src,
+      "-vf",
+      "scale=540:-2:flags=lanczos+accurate_rnd,unsharp=5:5:0.35:3:3:0.0",
+      "-c:v",
+      "libwebp",
+      "-q:v",
+      "85",
+      "-compression_level",
+      "6",
+      b.mobile,
+    ]);
   }
 
   // 2. Optimize original brand logo (lossless-grade WebP)
@@ -85,7 +113,7 @@ async function main() {
     const origStat = await fs.stat(inPath);
     totalOrig += origStat.size;
 
-    if (!fsSync.existsSync(outPath)) {
+    if (forceRegen || !fsSync.existsSync(outPath)) {
       const tmpOut = `${outPath}.tmp.webp`;
       try {
         await runFfmpeg([
@@ -93,13 +121,13 @@ async function main() {
           "-i",
           inPath,
           "-vf",
-          "scale='min(440,iw)':'min(440,ih)':force_original_aspect_ratio=decrease:flags=lanczos",
+          "scale='min(480,iw)':'min(480,ih)':force_original_aspect_ratio=decrease:flags=lanczos+accurate_rnd,unsharp=5:5:0.42:3:3:0.0",
           "-c:v",
           "libwebp",
           "-q:v",
-          "82",
+          "85",
           "-compression_level",
-          "5",
+          "6",
           tmpOut,
         ]);
         await fs.rename(tmpOut, outPath);

@@ -22,6 +22,7 @@ import {
   getProductDetailBySlug,
   getStorefrontConfig,
   queryCatalogProducts,
+  toProductCardSummary,
 } from "./catalog-service";
 import { getOrCreateActiveCart, loadHydratedCart } from "./cart-service";
 import { calculateShippingCost } from "./shipping";
@@ -159,10 +160,10 @@ export async function handleApiRequest(req: Request, pathOverride?: string): Pro
         allCategories: cats,
         featuredBrands: brands.filter((b) => b.isFeatured).slice(0, 12),
         allBrands: brands,
-        featured: prods.filter((p) => p.isFeatured && p.isInStock).slice(0, 8),
-        newArrivals: prods.filter((p) => p.isNewArrival).slice(0, 8),
-        bestSellers: prods.filter((p) => p.isBestSeller && p.isInStock).slice(0, 8),
-        wholesaleDeals: prods.filter((p) => p.isInStock).slice(0, 8),
+        featured: prods.filter((p) => p.isFeatured && p.isInStock).slice(0, 8).map(toProductCardSummary),
+        newArrivals: prods.filter((p) => p.isNewArrival).slice(0, 8).map(toProductCardSummary),
+        bestSellers: prods.filter((p) => p.isBestSeller && p.isInStock).slice(0, 8).map(toProductCardSummary),
+        wholesaleDeals: prods.filter((p) => p.isInStock).slice(0, 8).map(toProductCardSummary),
         promotions: snap.promotions || [],
         paymentCapabilities: getPaymentCapabilities(),
         regions: CHILE_REGIONS,
@@ -235,7 +236,7 @@ export async function handleApiRequest(req: Request, pathOverride?: string): Pro
         });
 
       return jsonRes({
-        items: filtered.slice((page - 1) * pageSize, page * pageSize),
+        items: filtered.slice((page - 1) * pageSize, page * pageSize).map(toProductCardSummary),
         totalCount: filtered.length,
         page,
         pageSize,
