@@ -11,3 +11,4 @@ prisma/backups/
 coverage/
 tsconfig.tsbuildinfo
 WhatsApp Image*.jpeg
+data/raw/video-staging/

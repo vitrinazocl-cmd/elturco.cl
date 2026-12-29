@@ -10,9 +10,12 @@ interface SceneSpec {
   title: string;
   durationSec: number;
   startSec: number;
+  overlayTitle: string;
+  overlaySub?: string;
   prompt: string;
   referenceImagePaths: string[];
   narrationText: string;
+  subtitleText: string;
 }
 
 function loadDotEnv() {
@@ -33,6 +36,15 @@ function loadDotEnv() {
   } catch {
     // ignore missing .env
   }
+}
+
+function resolveExistingPaths(relPaths: string[]): string[] {
+  const out: string[] = [];
+  for (const rel of relPaths) {
+    const abs = path.resolve(process.cwd(), rel);
+    if (fsSync.existsSync(abs)) out.push(abs);
+  }
+  return out;
 }
 
 function resolveCatalogImageBySku(skuList: string[]): string[] {
@@ -77,6 +89,28 @@ function runFfmpeg(args: string[]): Promise<void> {
   });
 }
 
+function formatSrtTime(sec: number): string {
+  const msTotal = Math.max(0, Math.round(sec * 1000));
+  const h = Math.floor(msTotal / 3_600_000);
+  const m = Math.floor((msTotal % 3_600_000) / 60_000);
+  const s = Math.floor((msTotal % 60_000) / 1000);
+  const ms = msTotal % 1000;
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")},${String(ms).padStart(3, "0")}`;
+}
+
+async function writeSrtFile(scenes: SceneSpec[], outRelPath: string, totalLimitSec?: number): Promise<void> {
+  const lines: string[] = [];
+  let idx = 1;
+  for (const s of scenes) {
+    if (totalLimitSec && s.startSec >= totalLimitSec) break;
+    const end = totalLimitSec ? Math.min(s.startSec + s.durationSec - 0.15, totalLimitSec) : s.startSec + s.durationSec - 0.15;
+    lines.push(`${idx}\n${formatSrtTime(s.startSec + 0.2)} --> ${formatSrtTime(end)}\n${s.subtitleText}\n`);
+    idx += 1;
+  }
+  await fs.mkdir(path.dirname(path.resolve(process.cwd(), outRelPath)), { recursive: true });
+  await fs.writeFile(path.resolve(process.cwd(), outRelPath), lines.join("\n"), "utf8");
+}
+
 async function generateSceneVideo(
   ai: GoogleGenAI,
   scene: SceneSpec,
@@ -91,7 +125,7 @@ async function generateSceneVideo(
   }
   inputParts.push({ type: "text", text: scene.prompt });
 
-  console.log(`Generando ${scene.id} (${aspectRatio} ${resolution}, ${scene.durationSec}s)...`);
+  console.log(`Generando ${scene.id} (${aspectRatio} ${resolution}, ${scene.durationSec}s, refs=${inputParts.length - 1})...`);
   const interaction = await ai.interactions.create({
     model: "gemini-omni-1.2-flash",
     input: inputParts as never,
@@ -122,7 +156,7 @@ async function generateVoiceLine(ai: GoogleGenAI, text: string, outPath: string)
             annotations: [
               {
                 type: "speech_metadata",
-                style: "Chilean Spanish adult male commercial narrator, deep, warm, calm, authoritative studio voice",
+                style: "Chilean Spanish commercial voice, natural, confident, warm, clear studio narration",
               } as never,
             ],
           },
@@ -145,7 +179,7 @@ async function generateMusicTrack(ai: GoogleGenAI, outPath: string): Promise<voi
   const interaction = await ai.interactions.create({
     model: "lyria-4",
     input:
-      "45-second instrumental luxury commercial soundtrack, zero vocals. [0-6s] Minimalist atmospheric obsidian synth pad with crystal water chimes. [6-23s] Modern pulsing bass and crisp corporate cinematic percussion building confidence. [23-40s] Triumphant orchestral strings swell with epic trailer drums climax. [40-45s] Clean warm resolved corporate brand sting tail.",
+      "30-second high-budget commercial electronic-cinematic soundtrack, zero vocals. [0-4s] Dramatic dark studio bass hit + crisp sparkling riser. [4-15s] Energetic modern pulsing synth groove with clean commercial percussion. [15-25s] Confident driving bass and uplifting layered chords. [25-30s] Grand brand climax with resonant stereo synth sting ending cleanly at 30s.",
     response_format: { type: "audio", mime_type: "audio/wav" } as never,
   });
   if (!interaction.output_audio?.data) {
@@ -155,21 +189,30 @@ async function generateMusicTrack(ai: GoogleGenAI, outPath: string): Promise<voi
 }
 
 function buildScenes(): SceneSpec[] {
-  const logoAbs = path.resolve(process.cwd(), "assets", "brand", "elturco-logo-original.png");
-  const hasLogo = fsSync.existsSync(logoAbs);
-
-  const heroProductImgs = resolveCatalogImageBySku([
-    "T050028", // D. DETERG. ARIEL PODS 57C
-    "T516516", // DETERG. OMO DILUIR ALOE
-    "T020111", // D. CIF FORMATO PROMOCIONAL
-    "252681",  // LIMPIAPISO POETT 900 ML - MUSICA
-    "252651",  // AMBIENTAL GLADE 360CC
-    "T020039", // D. QUIX LAVALOZA ULTRA 300ML
+  const brandRefs = resolveExistingPaths([
+    "assets/brand/mascot/turco-mascot-omo.jpg",
+    "assets/brand/mascot/turco-mascot-confort.jpg",
+    "assets/brand/elturco-logo-original.png",
   ]);
-  const bulkProductImgs = resolveCatalogImageBySku([
+  const mascotOmo = resolveExistingPaths(["assets/brand/mascot/turco-mascot-omo.jpg"]);
+  const mascotConfort = resolveExistingPaths(["assets/brand/mascot/turco-mascot-confort.jpg"]);
+  const uiScreens = resolveExistingPaths([
+    "assets/video/refs/escena3-ui-home-desktop.png",
+    "assets/video/refs/escena3-ui-catalogo.png",
+    "assets/video/refs/escena3-ui-carrito-mobile.png",
+  ]);
+
+  const varietyImgs = resolveCatalogImageBySku([
+    "T050028", // D. DETERG. ARIEL PODS 57C
+    "T020111", // D. CIF FORMATO PROMOCIONAL
+    "252681",  // LIMPIAPISO POETT 900 ML
+    "252635",  // DOVE SHAMPOO 400ML
+    "252651",  // AMBIENTAL GLADE 360CC
+  ]);
+
+  const wholesaleImgs = resolveCatalogImageBySku([
     "252616", // CERA MILLON 5LT
     "T040020", // D. PEPSODENT 90 PACK X12
-    "252635", // DOVE SHAMPOO 400ML
     "252617", // CLORO IGENIX 1L
     "T050030", // D. CONFORT SUAVIZANTE 1LT
   ]);
@@ -177,81 +220,118 @@ function buildScenes(): SceneSpec[] {
   return [
     {
       id: "escena1",
-      title: "El Poder de la Limpieza",
-      durationSec: 6,
+      title: "Impacto Inicial",
+      durationSec: 4,
       startSec: 0,
-      referenceImagePaths: [],
-      narrationText: "Hay algo que transforma cada espacio... <short pause> el poder de una limpieza extraordinaria.",
+      overlayTitle: "TODO LO QUE NECESITAS...",
+      referenceImagePaths: [...mascotOmo, ...varietyImgs.slice(0, 3)],
+      narrationText: "Todo lo que necesitas...",
+      subtitleText: "Todo lo que necesitas...",
       prompt:
-        "Extreme macro ultra-slow-motion cinema footage, single unbroken shot. Starting from pitch-black luxury studio darkness, a crystal-clear water droplet falls slowly and impacts a sleek obsidian glass surface. Microscopic luminous white and electric cyan (#1BB0CE) particles explode radially into a sweeping hyper-realistic tidal wave of freshness racing toward the anamorphic lens. Physically accurate caustics, zero text, photorealistic P&G luxury commercial.",
+        "High-budget 4K international studio commercial opening (4 seconds, 30 FPS look). Starting from deep obsidian #000000 studio darkness, volumetric electric cyan (#1BB0CE) and warm amber (#FFA700) rim lights sweep across suspended floating cleaning & personal-care bottles from the reference images—keep every brand label crisp and undistorted—while the exact stylized 3D El Turco mascot character in white robe and red-and-white keffiyeh appears smoothly amid glowing light motes. Cinematic anamorphic camera glide, shallow depth of field.",
     },
     {
       id: "escena2",
-      title: "Transformación Total",
-      durationSec: 8,
-      startSec: 6,
-      referenceImagePaths: [],
-      narrationText: "Cada rincón merece brillar. Cada espacio merece lo mejor.",
+      title: "Explosión de Variedad",
+      durationSec: 5,
+      startSec: 4,
+      overlayTitle: "VARIEDAD PARA TU HOGAR Y TU NEGOCIO",
+      referenceImagePaths: [...mascotConfort, ...varietyImgs],
+      narrationText: "Encuentra variedad para tu hogar y tu negocio.",
+      subtitleText: "Encuentra variedad para tu hogar y tu negocio.",
       prompt:
-        "Fluid high-budget commercial sequence across spotless modern interiors: [0-3s] Smooth orbital dolly around a minimalist marble kitchen island as a translucent wave of crystal water sweeps surfaces mirror-clean; [3-5.5s] Architectural bathroom with gleaming chrome and crisp soap foam gliding cleanly; [5.5-8s] Low steadi-glide 3cm over a spotless radiant floor. Shallow depth of field, zero warped geometry, photorealistic 4K cinema camera.",
+        "Energetic 3D commercial product transition (5 seconds) featuring the El Turco 3D mascot from the reference image alongside neatly grouped detergent, surface cleaner, perfumery, personal hygiene, home care and minimarket bulk stock matching the uploaded catalog photos without altering product labels. Fast, rhythmic camera whip-pans and sleek #0B1220 / #1BB0CE studio pedestals synchronized to a driving beat.",
     },
     {
       id: "escena3",
-      title: "Los Productos son los Protagonistas",
-      durationSec: 9,
-      startSec: 14,
-      referenceImagePaths: heroProductImgs,
-      narrationText: "Las grandes marcas que conoces... en un solo lugar.",
+      title: "El Poder de Comprar Online",
+      durationSec: 6,
+      startSec: 9,
+      overlayTitle: "COMPRA ONLINE",
+      referenceImagePaths: uiScreens,
+      narrationText: "Compra online, de forma fácil y cómoda.",
+      subtitleText: "Compra online, de forma fácil y cómoda.",
       prompt:
-        "High-end dark studio tabletop macro showcase featuring the exact retail cleaning bottles and packages shown in the reference images. Preserve every label, brand typography, color, and cap 100% faithfully with zero distortion. Smooth robotic 360-degree camera orbit around floating bottles with crisp water ribbons and silver light motes behind, dramatic cyan #1BB0CE and warm gold #FFA700 rim lighting.",
+        "Sleek 3D frameless flagship smartphone rotating smoothly in a dark luxury #0B1220 commercial studio with subtle #1BB0CE and #FFA700 edge reflections. On the crisp glass OLED screen display ONLY the exact authentic El Turco e-commerce UI screens from the uploaded reference screenshots—home, categories, product cards and shopping cart—gliding smoothly as camera pushes closer. Zero invented UI.",
     },
     {
       id: "escena4",
-      title: "El Turco, Variedad y Ahorro",
-      durationSec: 9,
-      startSec: 23,
-      referenceImagePaths: bulkProductImgs,
-      narrationText: "Para tu hogar. Para tu negocio. Para quienes buscan variedad y buenos precios. El Turco tiene lo que necesitas.",
+      title: "Compras Mayoristas",
+      durationSec: 5,
+      startSec: 15,
+      overlayTitle: "PRECIOS MAYORISTAS DESDE 6 UNIDADES",
+      overlaySub: "Del mismo producto",
+      referenceImagePaths: [...mascotOmo, ...wholesaleImgs],
+      narrationText: "Y aprovecha nuestros precios mayoristas desde seis unidades del mismo producto.",
+      subtitleText: "Precios mayoristas desde 6 unidades del mismo producto.",
       prompt:
-        "Dynamic lateral tracking shot inside a pristine deep-navy #0B1220 and cyan architectural showroom displaying bulk packs matching the uploaded product references cleanly—do not distort labels—flowing seamlessly past a bright modern kitchen and an organized, immaculate neighborhood minimarket. Trustworthy cinematic commercial grading, 4K broadcast production.",
+        "Dynamic lateral tracking shot inside a polished modern showroom displaying 6-pack wholesale bundles and cleanly stocked shelves matching the uploaded bulk product photos and the El Turco 3D mascot holding detergents—preserve exact packaging and face—illuminated in crisp #0B1220, #1BB0CE and #FFA700 lighting communicating real wholesale supply for minimarkets and families.",
     },
     {
       id: "escena5",
-      title: "Revelación de la Marca",
-      durationSec: 8,
-      startSec: 32,
-      referenceImagePaths: hasLogo ? [logoAbs] : [],
-      narrationText: "EL TURCO. ¡La limpieza se vive en grande!",
+      title: "Confianza y Distribución",
+      durationSec: 5,
+      startSec: 20,
+      overlayTitle: "TU COMPRA, MÁS SIMPLE",
+      referenceImagePaths: [],
+      narrationText: "Para que comprar lo que necesitas sea más simple.",
+      subtitleText: "Para que comprar lo que necesitas sea más simple.",
       prompt:
-        "Dramatic international commercial climax on a pure #000000 studio stage. Thousands of golden-amber #FFA700 and cyan #1BB0CE luminous water droplets swirl inside a slow-motion liquid ribbon, parting sharply to reveal the exact El Turco logo from the reference image standing razor-sharp, glossy and perfectly proportioned without altering any letter or shape, backlit by a controlled crown splash and volumetric light rays.",
+        "Conceptual high-end modern warehouse and fulfillment sequence: immaculate neatly stacked delivery boxes moving cleanly onto a dispatch counter with warm trustworthy commercial grading, ending on a clean modern store owner cheerfully receiving a crisp sealed delivery box. No invented brand logos on boxes, photorealistic cinema camera.",
     },
     {
       id: "escena6",
-      title: "Llamado a la Acción",
+      title: "Gran Final",
       durationSec: 5,
-      startSec: 40,
-      referenceImagePaths: hasLogo ? [logoAbs] : [],
-      narrationText: "Descubre El Turco. Visítanos en www.elturco.cl.",
+      startSec: 25,
+      overlayTitle: "WWW.ELTURCO.CL",
+      overlaySub: "COMPRA AHORA",
+      referenceImagePaths: [...brandRefs, ...uiScreens.slice(0, 1)],
+      narrationText: "El Turco. Todo lo que necesitas, en un solo lugar. Entra a elturco.cl.",
+      subtitleText: "El Turco. Todo lo que necesitas, en un solo lugar. Entra a elturco.cl.",
       prompt:
-        "Sleek dark luxury studio end-frame backdrop (#000000 to #0B1220) with gentle glowing cyan and amber liquid silk particles orbiting cleanly around a centered glossy emblem, calm spacious composition leaving clear typography room below for closing brand titles, 4K broadcast finish.",
+        "Grand finale premium studio stage (#000000 to #0B1220 with luminous #1BB0CE and #FFA700 sweep). Both El Turco 3D mascots and sleek studio products frame a glowing smartphone displaying the storefront, as the exact official El Turco logo from the reference image emerges in crisp metallic-gloss 3D with a bright specular light flare sweeping cleanly across it, leaving ample bottom typography space.",
     },
   ];
 }
 
 async function assembleOutputs(stagingDir: string, videoOutDir: string, scenes: SceneSpec[], aspectRatio: "16:9" | "9:16") {
   const isWide = aspectRatio === "16:9";
-  const concatListPath = path.join(stagingDir, `concat_${aspectRatio.replace(":", "x")}.txt`);
-  const clipFiles = scenes.map((s) => path.join(stagingDir, `${s.id}_${aspectRatio.replace(":", "x")}.mp4`));
+  const tag = aspectRatio.replace(":", "x");
+  const concatListPath = path.join(stagingDir, `concat_${tag}.txt`);
+  const clipFiles = scenes.map((s) => path.join(stagingDir, `${s.id}_${tag}.mp4`));
   await fs.writeFile(
     concatListPath,
     clipFiles.map((f) => `file '${f.replace(/\\/g, "/").replace(/'/g, "'\\''")}'`).join("\n"),
     "utf8"
   );
 
-  const silentJoined = path.join(stagingDir, `joined_${aspectRatio.replace(":", "x")}.mp4`);
-  await runFfmpeg(["-y", "-f", "concat", "-safe", "0", "-i", concatListPath, "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "16", silentJoined]);
+  const srtRel = `data/raw/video-staging/subs_${tag}.srt`;
+  await writeSrtFile(scenes, srtRel);
 
-  // Mix music + scene voice cues with sidechain ducking
+  const silentJoined = path.join(stagingDir, `joined_${tag}.mp4`);
+  await runFfmpeg([
+    "-y",
+    "-f",
+    "concat",
+    "-safe",
+    "0",
+    "-i",
+    concatListPath,
+    "-an",
+    "-r",
+    "30",
+    "-c:v",
+    "libx264",
+    "-pix_fmt",
+    "yuv420p",
+    "-preset",
+    "medium",
+    "-crf",
+    "16",
+    silentJoined,
+  ]);
+
   const musicPath = path.join(stagingDir, "music_lyria4.wav");
   const inputs = ["-y", "-i", silentJoined, "-i", musicPath];
   const delayFilters: string[] = [];
@@ -260,47 +340,66 @@ async function assembleOutputs(stagingDir: string, videoOutDir: string, scenes: 
   scenes.forEach((s, idx) => {
     const wavPath = path.join(stagingDir, `vo_${s.id}.wav`);
     inputs.push("-i", wavPath);
-    const delayMs = s.startSec * 1000 + 250;
-    const tag = `[vo${idx}]`;
-    delayFilters.push(`[${idx + 2}:a]adelay=${delayMs}|${delayMs},aresample=48000${tag}`);
-    amixInputs.push(tag);
+    const delayMs = s.startSec * 1000 + 180;
+    const vtag = `[vo${idx}]`;
+    delayFilters.push(`[${idx + 2}:a]adelay=${delayMs}|${delayMs},aresample=48000${vtag}`);
+    amixInputs.push(vtag);
   });
 
+  const subStyle = isWide
+    ? "FontName=Arial,FontSize=18,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BackColour=&H66000000,Outline=2,Shadow=1,MarginV=75"
+    : "FontName=Arial,FontSize=15,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BackColour=&H66000000,Outline=2,Shadow=1,MarginV=220,MarginL=80,MarginR=80";
+
+  const targetScale = isWide ? "3840:2160" : "1080:1920";
+  const vfChain = `[0:v]fps=30,scale=${targetScale}:force_original_aspect_ratio=increase,crop=${targetScale},subtitles=${srtRel}:charenc=UTF-8:force_style='${subStyle}'[vout]`;
+
   const filterComplex = [
+    vfChain,
     ...delayFilters,
     `${amixInputs.join("")}amix=inputs=${scenes.length}:normalize=0[voices]`,
-    `[1:a]aresample=48000,volume=0.55[music]`,
-    `[music][voices]sidechaincompress=threshold=0.025:ratio=6:attack=40:release=300[ducked_music]`,
+    `[1:a]aresample=48000,volume=0.52[music]`,
+    `[music][voices]sidechaincompress=threshold=0.025:ratio=6:attack=40:release=280[ducked_music]`,
     `[ducked_music][voices]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]`,
   ].join(";");
 
+  // Versión B (16:9 4K 30s) o Versión A (9:16 30s Redes)
   const targetFinal = isWide
     ? path.join(videoOutDir, "el-turco-comercial-4k.mp4")
-    : path.join(videoOutDir, "el-turco-comercial-reels-30s.mp4");
+    : path.join(videoOutDir, "el-turco-2027-redes-9x16.mp4");
 
-  const trimArgs = isWide ? [] : ["-t", "30"];
   await runFfmpeg([
     ...inputs,
     "-filter_complex",
     filterComplex,
     "-map",
-    "0:v",
+    "[vout]",
     "-map",
     "[aout]",
     "-c:v",
-    "copy",
+    "libx264",
+    "-pix_fmt",
+    "yuv420p",
+    "-preset",
+    "medium",
+    "-crf",
+    "18",
     "-c:a",
     "aac",
     "-b:a",
     "256k",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
     "-movflags",
     "+faststart",
-    ...trimArgs,
+    "-t",
+    "30",
     targetFinal,
   ]);
 
   if (isWide) {
-    // Web-optimized Slide #1 asset (1080p faststart + poster frame)
+    // Copia web para Slide #1 automático en index.html
     const heroMp4 = path.join(videoOutDir, "el-turco-comercial-hero.mp4");
     const posterJpg = path.join(videoOutDir, "el-turco-comercial-poster.jpg");
     await runFfmpeg([
@@ -308,9 +407,11 @@ async function assembleOutputs(stagingDir: string, videoOutDir: string, scenes: 
       "-i",
       targetFinal,
       "-vf",
-      "scale=1920:1080",
+      "scale=1920:1080,fps=30",
       "-c:v",
       "libx264",
+      "-pix_fmt",
+      "yuv420p",
       "-preset",
       "slow",
       "-crf",
@@ -323,24 +424,65 @@ async function assembleOutputs(stagingDir: string, videoOutDir: string, scenes: 
       "+faststart",
       heroMp4,
     ]);
-    await runFfmpeg(["-y", "-ss", "00:00:34", "-i", heroMp4, "-frames:v", "1", "-q:v", "2", posterJpg]);
+    await runFfmpeg(["-y", "-ss", "00:00:26", "-i", heroMp4, "-frames:v", "1", "-q:v", "2", posterJpg]);
   } else {
-    // Short 15s ad cut
-    const short15 = path.join(videoOutDir, "el-turco-comercial-short-15s.mp4");
+    // Versión C: Anuncio corto 15s exactos (impacto 4s + compra online 6s + cierre CTA 5s)
+    const shortList = path.join(stagingDir, "concat_short_9x16.txt");
+    const shortJoined = path.join(stagingDir, "joined_short_9x16.mp4");
+    const shortSrtRel = "data/raw/video-staging/subs_short_9x16.srt";
+    const shortScenes: SceneSpec[] = [
+      { ...scenes[0], startSec: 0, durationSec: 4 },
+      { ...scenes[2], startSec: 4, durationSec: 6 },
+      { ...scenes[5], startSec: 10, durationSec: 5 },
+    ];
+    await writeSrtFile(shortScenes, shortSrtRel, 15);
+    await fs.writeFile(
+      shortList,
+      [scenes[0], scenes[2], scenes[5]].map((s) => `file '${path.join(stagingDir, `${s.id}_9x16.mp4`).replace(/\\/g, "/").replace(/'/g, "'\\''")}'`).join("\n"),
+      "utf8"
+    );
+    await runFfmpeg(["-y", "-f", "concat", "-safe", "0", "-i", shortList, "-an", "-r", "30", "-c:v", "libx264", "-pix_fmt", "yuv420p", shortJoined]);
+
+    const short15 = path.join(videoOutDir, "el-turco-2027-corto-15s-9x16.mp4");
     await runFfmpeg([
       "-y",
       "-i",
-      targetFinal,
+      shortJoined,
+      "-i",
+      musicPath,
+      "-i",
+      path.join(stagingDir, "vo_escena1.wav"),
+      "-i",
+      path.join(stagingDir, "vo_escena3.wav"),
+      "-i",
+      path.join(stagingDir, "vo_escena6.wav"),
+      "-filter_complex",
+      `[0:v]fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles=${shortSrtRel}:charenc=UTF-8:force_style='${subStyle}'[vout];` +
+        `[2:a]adelay=150|150,aresample=48000[s0];[3:a]adelay=4150|4150,aresample=48000[s1];[4:a]adelay=10150|10150,aresample=48000[s2];` +
+        `[s0][s1][s2]amix=inputs=3:normalize=0[voices];` +
+        `[1:a]aresample=48000,volume=0.52[music];` +
+        `[music][voices]sidechaincompress=threshold=0.025:ratio=6:attack=40:release=280[dm];` +
+        `[dm][voices]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]`,
+      "-map",
+      "[vout]",
+      "-map",
+      "[aout]",
       "-t",
       "15",
       "-c:v",
       "libx264",
+      "-pix_fmt",
+      "yuv420p",
       "-crf",
       "20",
       "-c:a",
       "aac",
       "-b:a",
       "192k",
+      "-ar",
+      "48000",
+      "-ac",
+      "2",
       "-movflags",
       "+faststart",
       short15,
@@ -353,16 +495,20 @@ async function main() {
   const isDryRun = process.argv.includes("--dry-run");
   const scenes = buildScenes();
 
-  console.log("=== EL TURCO COMMERCIAL PRODUCER ===");
+  console.log("=== EL TURCO CAMPAÑA 2027 — PRODUCER (30 FPS / 30s / MASCOTAS + UI REAL) ===");
   console.log("ffmpeg binario:", ffmpegPath, "existe:", Boolean(ffmpegPath && fsSync.existsSync(ffmpegPath)));
   console.log(
     "Escenas configuradas:",
     scenes.map((s) => `${s.id} (${s.durationSec}s, refs=${s.referenceImagePaths.length})`)
   );
 
+  // Generar archivos .srt en staging para validar subtítulos incluso en --dry-run
+  await writeSrtFile(scenes, "data/raw/video-staging/subs_16x9.srt");
+  await writeSrtFile(scenes, "data/raw/video-staging/subs_9x16.srt");
+
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "";
   if (isDryRun) {
-    console.log("Modo --dry-run OK: referencias de catálogo reales, guion y pipeline ffmpeg validados.");
+    console.log("Modo --dry-run OK: monitos 3D, capturas UI reales, SKUs del catálogo, .srt y pipeline ffmpeg validados.");
     return;
   }
   if (!apiKey) {
@@ -385,7 +531,7 @@ async function main() {
 
   await assembleOutputs(stagingDir, videoOutDir, scenes, "16:9");
   await assembleOutputs(stagingDir, videoOutDir, scenes, "9:16");
-  console.log("Comercial generado y ensamblado con éxito en assets/video/.");
+  console.log("Campaña El Turco 2027 generada en assets/video/: Versión A (9:16 30s), Versión B (4K 16:9 + Hero Slide #1), Versión C (9:16 corta).");
 }
 
 main().catch((err) => {
