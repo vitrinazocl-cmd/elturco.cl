@@ -288,9 +288,18 @@
         if (!data.items || data.items.length === 0) {
           grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border p-10 text-center text-sm text-slate-600">No se encontraron productos con esos filtros.</div>`;
         } else {
-          const frag = document.createDocumentFragment();
-          data.items.forEach((p) => frag.appendChild(ET.createProductCardElement(p, state.view)));
-          grid.appendChild(frag);
+          const items = data.items;
+          const firstBatch = items.slice(0, 8);
+          const restBatch = items.slice(8);
+          const frag1 = document.createDocumentFragment();
+          firstBatch.forEach((p) => frag1.appendChild(ET.createProductCardElement(p, state.view)));
+          grid.appendChild(frag1);
+          if (restBatch.length > 0) {
+            await new Promise((r) => setTimeout(r, 0));
+            const frag2 = document.createDocumentFragment();
+            restBatch.forEach((p) => frag2.appendChild(ET.createProductCardElement(p, state.view)));
+            grid.appendChild(frag2);
+          }
         }
       }
 
@@ -502,22 +511,49 @@
             const isDarkTile = b.slug === "igenix";
             const label = `${b.name} — Ver ${count} productos`;
             if (b.logoUrl) {
-              return `<button type="button" data-brand-filter="${ET.escapeHtml(b.slug)}" title="${ET.escapeHtml(label)}" aria-label="${ET.escapeHtml(label)}" class="inline-flex items-center justify-center w-[132px] sm:w-[154px] h-[64px] sm:h-[72px] px-3 py-2 rounded-2xl border ${isDarkTile ? "bg-[#11223b] border-sky-400/35 hover:border-amber-400" : "bg-white border-slate-200 hover:border-amber-400"} shadow-sm hover:shadow-md transition-all cursor-pointer shrink-0 group"><img src="${ET.escapeHtml(b.logoUrl)}" alt="${ET.escapeHtml(b.name)}" width="120" height="46" loading="lazy" decoding="async" class="max-h-[42px] sm:max-h-[48px] max-w-[112px] sm:max-w-[128px] w-auto h-auto object-contain transition-transform duration-200 group-hover:scale-105" /></button>`;
+              return `<button type="button" data-brand-filter="${ET.escapeHtml(b.slug)}" title="${ET.escapeHtml(label)}" aria-label="${ET.escapeHtml(label)}" class="inline-flex items-center justify-center w-[132px] sm:w-[154px] h-[64px] sm:h-[72px] px-3 py-2 rounded-2xl border ${isDarkTile ? "bg-[#11223b] border-sky-400/35 hover:border-amber-400" : "bg-white border-slate-200 hover:border-amber-400"} shadow-sm hover:shadow-md transition-all cursor-pointer shrink-0 group"><img src="${ET.escapeHtml(b.logoUrl)}" alt="${ET.escapeHtml(b.name)}" width="120" height="46" loading="lazy" fetchpriority="low" decoding="async" class="max-h-[42px] sm:max-h-[48px] max-w-[112px] sm:max-w-[128px] w-auto h-auto object-contain transition-transform duration-200 group-hover:scale-105" /></button>`;
             }
             return `<button type="button" data-brand-filter="${ET.escapeHtml(b.slug)}" class="inline-flex items-center gap-2 bg-white text-slate-950 hover:bg-amber-400 px-5 py-2.5 rounded-xl font-display font-extrabold text-xs sm:text-sm uppercase tracking-wide shadow-sm transition-colors cursor-pointer shrink-0"><span>${ET.escapeHtml(b.name)}</span><span class="text-[10px] font-bold text-slate-600">(${count})</span></button>`;
           })
           .join("");
       marqueeEl.innerHTML = renderBrandPills() + renderBrandPills();
-      marqueeEl.querySelectorAll("[data-brand-filter]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          ET.navigateOrFilterCatalog({
-            category: "all",
-            brand: btn.getAttribute("data-brand-filter") || "all",
-            scroll: true,
-          });
+      marqueeEl.addEventListener("click", (ev) => {
+        const btn = ev.target?.closest?.("[data-brand-filter]");
+        if (!btn) return;
+        ET.navigateOrFilterCatalog({
+          category: "all",
+          brand: btn.getAttribute("data-brand-filter") || "all",
+          scroll: true,
         });
       });
     }
+
+    await new Promise((r) => setTimeout(r, 0));
+
+    // Inline live catalog right on index.html (#productos)
+    await mountLiveCatalogEngine({
+      searchId: "homeFilterSearch",
+      categoryId: "homeFilterCategory",
+      brandId: "homeFilterBrand",
+      inStockId: "homeFilterInStock",
+      promosId: "homeFilterPromos",
+      sortId: "homeFilterSort",
+      viewGridId: "homeViewGrid",
+      viewListId: "homeViewList",
+      gridId: "homeCatalogGrid",
+      gridClass: "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4",
+      countId: "homeCatalogCount",
+      fuzzyId: "homeFuzzyNotice",
+      headingId: "productosTitle",
+      defaultHeading: "TODOS LOS PRODUCTOS",
+      pageIndicatorId: "homePageIndicator",
+      prevBtnId: "homeBtnPrevPage",
+      nextBtnId: "homeBtnNextPage",
+      scrollTargetId: "productos",
+      listenGlobalFilter: true,
+    });
+
+    await new Promise((r) => setTimeout(r, 0));
 
     // Preview table inside #catalogo-oficial
     const previewBody = document.getElementById("homeCatalogPreviewBody");
@@ -554,35 +590,12 @@
         `
         )
         .join("");
-      catsGrid.querySelectorAll("[data-home-cat]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          ET.navigateOrFilterCatalog({ category: btn.getAttribute("data-home-cat") || "all", scroll: true });
-        });
+      catsGrid.addEventListener("click", (ev) => {
+        const btn = ev.target?.closest?.("[data-home-cat]");
+        if (!btn) return;
+        ET.navigateOrFilterCatalog({ category: btn.getAttribute("data-home-cat") || "all", scroll: true });
       });
     }
-
-    // Inline live catalog right on index.html (#productos)
-    await mountLiveCatalogEngine({
-      searchId: "homeFilterSearch",
-      categoryId: "homeFilterCategory",
-      brandId: "homeFilterBrand",
-      inStockId: "homeFilterInStock",
-      promosId: "homeFilterPromos",
-      sortId: "homeFilterSort",
-      viewGridId: "homeViewGrid",
-      viewListId: "homeViewList",
-      gridId: "homeCatalogGrid",
-      gridClass: "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4",
-      countId: "homeCatalogCount",
-      fuzzyId: "homeFuzzyNotice",
-      headingId: "productosTitle",
-      defaultHeading: "TODOS LOS PRODUCTOS",
-      pageIndicatorId: "homePageIndicator",
-      prevBtnId: "homeBtnPrevPage",
-      nextBtnId: "homeBtnNextPage",
-      scrollTargetId: "productos",
-      listenGlobalFilter: true,
-    });
   }
 
   async function loadCatalogPage() {
